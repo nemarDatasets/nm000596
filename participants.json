@@ -1,0 +1,8 @@
+{
+  "n_stim_pairs": {
+    "Description": "number of stimulation pairs with a COD file in the release"
+  },
+  "n_trials": {
+    "Description": "number of single-pulse trials over all stimulation pairs"
+  }
+}

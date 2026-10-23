@@ -1,0 +1,36 @@
+# Pulvinar stimulation single-trial CCEP epochs (OSF vj29w) - PRIVATE NEMAR COPY, DERIVATIVE
+
+Private NEMAR copy of OSF project vj29w 'PulvinarInfluence' (https://osf.io/vj29w/); do not publish. The project is released under CC-BY-NC-SA-4.0; this copy was deposited as a PRIVATE, never-published NEMAR dataset by decision of Bruno Aristimunha (October 2026: "push everything to nemar private"; 23 October: epoched time series count). Publication, release or any change of visibility is not authorised for this copy.
+
+## Source and licence
+- OSF project vj29w "PulvinarInfluence" (Bilderbeek J, Hermes D et al.), data of Bilderbeek J et al., "Pulvinar Subregions
+  Influence Select Cortical Pathways in Humans", J Neurosci 2026, doi:10.1523/jneurosci.1604-25.2026.
+- Licence (OSF project licence): "CC-BY Attribution-NonCommercial-ShareAlike 4.0 International" (CC-BY-NC-SA-4.0).
+- The OSF project has no README and no continuous iEEG: per subject only electrodes.tsv / channels.tsv, plus derivatives.
+
+## Why this is a DERIVATIVE dataset
+The only voltage time series in the release are the authors' single-trial response windows in
+`derivatives/COD/sub-*/<sub>_<pair>[_...]_COD.mat`: per recorded electrode `cod_elecs(i).V` = samples x trials, starting
+just after each stimulation pulse (window 0.0151-0.9995 s or similar per file, never containing the
+pulse). They are written here, one run per subject x stimulation pair (`acq-<release label>`), trials concatenated
+(`RecordingType` = epoched): runs are discontinuous at every trial boundary. The other COD fields (`cod`, `p_val`, `snr`,
+`ep`, `projtR`, `parms_time`) are decomposition outputs and stay only in the release MAT files in sourcedata/.
+
+## Contents
+- 9 subjects (labels as released, e.g. `sub-07a`), session `ieeg01`, task `ccep`, 26 runs (stimulation pairs),
+  524 trials, 0.1441 h of epoched signal (trials x window length; all electrodes of a run share the same trials).
+- Sampling rates as given by the release time vectors `t_win`: 2000, 2048, 4800 Hz (per run in the sidecar; the release
+  channels.tsv files list 2048 Hz for some subjects whose COD windows are sampled differently; the COD time vector is used).
+- Channels: one per recorded electrode (`projection_electrode`), type and units (µV) from the release channels.tsv.
+- Values: float32 BrainVision; each value equals the float32 cast of the release float64 value (read back for every run). The
+  release values are not float32-representable, so the runs differ by float32 rounding (max relative difference 5.96e-08;
+  code/precision_report.json); the EXACT float64 values are kept byte for byte in the release COD MAT files in
+  `sourcedata/osf-vj29w/derivatives/COD/` (only the MAT text-header creation day set to 01).
+- `events.tsv`: one `epoch` row per trial with the stimulation pair, the release label and the pulse time relative to the
+  first sample of the epoch.
+- Electrodes: the release electrodes.tsv per subject, all columns verbatim (coordinates, hemisphere, seizure_zone, Destrieux
+  labels), as `space-Other` (the release does not state the space or units); only `size` 'NaN' (191 cells) and
+  `hemisphere` '-' (254 cells) are written as n/a. In sub-03 the COD electrode labels differ from the release
+  channels/electrodes labels (e.g. COD `A1` vs `AR1`); the COD labels are kept verbatim as channel names. The release MNI table
+  (`derivatives/MNIcoordinates/ALLSUB_ses-ieeg01_electrodes_HCP22.tsv`) and the release channels.tsv files are in sourcedata/.
+- `PowerLineFrequency` = 60 (Mayo Clinic, USA; Bilderbeek et al.).

@@ -1,0 +1,262 @@
+[
+{
+"stem": "sub-01_ses-ieeg01_task-ccep_acq-LK1LK2_ieeg",
+"max_abs_err_f32": 6.088014265515085e-05,
+"max_rel_err_f32": 5.958954352660163e-08,
+"quantum": {
+"step": 3.282707439211663e-12,
+"max_frac": 0.5,
+"n_unique": 3130384
+}
+},
+{
+"stem": "sub-01_ses-ieeg01_task-ccep_acq-LK2LK3_ieeg",
+"max_abs_err_f32": 6.100292671362695e-05,
+"max_rel_err_f32": 5.958046511660082e-08,
+"quantum": {
+"step": 2.8208546609675977e-12,
+"max_frac": 0.5,
+"n_unique": 5060653
+}
+},
+{
+"stem": "sub-01_ses-ieeg01_task-ccep_acq-LK3LK4_ieeg",
+"max_abs_err_f32": 6.0037582443328574e-05,
+"max_rel_err_f32": 5.955221843023044e-08,
+"quantum": {
+"step": 5.013589543523267e-11,
+"max_frac": 0.5,
+"n_unique": 3485376
+}
+},
+{
+"stem": "sub-02_ses-ieeg01_task-ccep_acq-RKpul1RKpul2_ieeg",
+"max_abs_err_f32": 3.0511566251334443e-05,
+"max_rel_err_f32": 5.958813177264546e-08,
+"quantum": {
+"step": 5.115907697472721e-12,
+"max_frac": 0.5,
+"n_unique": 3923700
+}
+},
+{
+"stem": "sub-02_ses-ieeg01_task-ccep_acq-RKpul2RKpul3_ieeg",
+"max_abs_err_f32": 3.051625139960379e-05,
+"max_rel_err_f32": 5.9587969521557696e-08,
+"quantum": {
+"step": 9.023892744153272e-13,
+"max_frac": 0.5,
+"n_unique": 7019595
+}
+},
+{
+"stem": "sub-02_ses-ieeg01_task-ccep_acq-RKpul3RKpul4_ieeg",
+"max_abs_err_f32": 3.0507540259350208e-05,
+"max_rel_err_f32": 5.951626553493031e-08,
+"quantum": {
+"step": 4.689582056016661e-13,
+"max_frac": 0.5,
+"n_unique": 4651020
+}
+},
+{
+"stem": "sub-03_ses-ieeg01_task-ccep_acq-H1H26mA200_ieeg",
+"max_abs_err_f32": 6.088470831855375e-05,
+"max_rel_err_f32": 5.9586636475611474e-08,
+"quantum": {
+"step": 2.7755575615628914e-17,
+"max_frac": 0.5,
+"n_unique": 8020050
+}
+},
+{
+"stem": "sub-03_ses-ieeg01_task-ccep_acq-H2H36mA200_ieeg",
+"max_abs_err_f32": 6.097357868384279e-05,
+"max_rel_err_f32": 5.956753226392886e-08,
+"quantum": {
+"step": 5.551115123125783e-17,
+"max_frac": 0.5,
+"n_unique": 11315572
+}
+},
+{
+"stem": "sub-03_ses-ieeg01_task-ccep_acq-H3H46mA200_ieeg",
+"max_abs_err_f32": 6.0081331412220607e-05,
+"max_rel_err_f32": 5.957120245868315e-08,
+"quantum": {
+"step": 2.7755575615628914e-17,
+"max_frac": 0.5,
+"n_unique": 9655792
+}
+},
+{
+"stem": "sub-03_ses-ieeg01_task-ccep_acq-H4H56mA200_ieeg",
+"max_abs_err_f32": 6.061776934984664e-05,
+"max_rel_err_f32": 5.958445097614751e-08,
+"quantum": {
+"step": 2.0816681711721685e-17,
+"max_frac": 0.5,
+"n_unique": 13087440
+}
+},
+{
+"stem": "sub-05_ses-ieeg01_task-ccep_acq-LPUL1LPUL2_ieeg",
+"max_abs_err_f32": 5.270768588161445e-05,
+"max_rel_err_f32": 5.959853145716878e-08,
+"quantum": {
+"step": 4.263256414560601e-13,
+"max_frac": 0.5,
+"n_unique": 9436020
+}
+},
+{
+"stem": "sub-05_ses-ieeg01_task-ccep_acq-LPUL2LPUL3_ieeg",
+"max_abs_err_f32": 6.089313205848157e-05,
+"max_rel_err_f32": 5.958013674953759e-08,
+"quantum": {
+"step": 4.657607632907457e-12,
+"max_frac": 0.5,
+"n_unique": 11005500
+}
+},
+{
+"stem": "sub-05_ses-ieeg01_task-ccep_acq-LPUL3LPUL4_ieeg",
+"max_abs_err_f32": 0.00012150724660386913,
+"max_rel_err_f32": 5.95970526151914e-08,
+"quantum": {
+"step": 2.334132886971929e-12,
+"max_frac": 0.5,
+"n_unique": 10909800
+}
+},
+{
+"stem": "sub-07a_ses-ieeg01_task-ccep_acq-RPLV2RPLV3_ieeg",
+"max_abs_err_f32": 0.0008894921775208786,
+"max_rel_err_f32": 5.959273824006453e-08,
+"quantum": {
+"step": 1.5081269566508126e-12,
+"max_frac": 0.5,
+"n_unique": 31399170
+}
+},
+{
+"stem": "sub-07a_ses-ieeg01_task-ccep_acq-RPLV3RPLV4_ieeg",
+"max_abs_err_f32": 0.0009760337779880501,
+"max_rel_err_f32": 5.9593167580130404e-08,
+"quantum": {
+"step": 5.577760475716786e-13,
+"max_frac": 0.5,
+"n_unique": 32490150
+}
+},
+{
+"stem": "sub-08_ses-ieeg01_task-ccep_acq-RPV1RPV2_ieeg",
+"max_abs_err_f32": 3.0515095886585186e-05,
+"max_rel_err_f32": 5.959302730788172e-08,
+"quantum": {
+"step": 1.8474111129762605e-13,
+"max_frac": 0.5,
+"n_unique": 11484000
+}
+},
+{
+"stem": "sub-08_ses-ieeg01_task-ccep_acq-RPV2RPV3_ieeg",
+"max_abs_err_f32": 3.0515510161421844e-05,
+"max_rel_err_f32": 5.959053862588354e-08,
+"quantum": {
+"step": 2.5774937739697634e-12,
+"max_frac": 0.5,
+"n_unique": 11426580
+}
+},
+{
+"stem": "sub-08_ses-ieeg01_task-ccep_acq-RPV3RPV4_ieeg",
+"max_abs_err_f32": 0.00012065543933204026,
+"max_rel_err_f32": 5.959133243082973e-08,
+"quantum": {
+"step": 5.311306949806749e-13,
+"max_frac": 0.5,
+"n_unique": 11369160
+}
+},
+{
+"stem": "sub-08_ses-ieeg01_task-ccep_acq-RPV4RPV5_ieeg",
+"max_abs_err_f32": 3.0512302032548178e-05,
+"max_rel_err_f32": 5.95863848398541e-08,
+"quantum": {
+"step": 1.687538997430238e-12,
+"max_frac": 0.5,
+"n_unique": 11369160
+}
+},
+{
+"stem": "sub-10_ses-ieeg01_task-ccep_acq-RPV3RPV4_ieeg",
+"max_abs_err_f32": 3.051647843221872e-05,
+"max_rel_err_f32": 5.9590366603125605e-08,
+"quantum": {
+"step": 4.135358722123783e-12,
+"max_frac": 0.5,
+"n_unique": 8613000
+}
+},
+{
+"stem": "sub-11_ses-ieeg01_task-ccep_acq-LK2LK3_ieeg",
+"max_abs_err_f32": 3.0515964112964866e-05,
+"max_rel_err_f32": 5.959206323891676e-08,
+"quantum": {
+"step": 4.263256414560601e-13,
+"max_frac": 0.5,
+"n_unique": 7656000
+}
+},
+{
+"stem": "sub-11_ses-ieeg01_task-ccep_acq-LK3LK4_ieeg",
+"max_abs_err_f32": 3.0514526997649227e-05,
+"max_rel_err_f32": 5.9587344033432284e-08,
+"quantum": {
+"step": 8.277822871605167e-13,
+"max_frac": 0.5,
+"n_unique": 9129780
+}
+},
+{
+"stem": "sub-12_ses-ieeg01_task-ccep_acq-PR1PR26mA200_ieeg",
+"max_abs_err_f32": 6.0922752709302586e-05,
+"max_rel_err_f32": 5.948931448448514e-08,
+"quantum": {
+"step": 2.7755575615628914e-17,
+"max_frac": 0.5,
+"n_unique": 12715240
+}
+},
+{
+"stem": "sub-12_ses-ieeg01_task-ccep_acq-PR2PR36mA200_ieeg",
+"max_abs_err_f32": 6.101931398916349e-05,
+"max_rel_err_f32": 5.953297986947305e-08,
+"quantum": {
+"step": 5.551115123125783e-17,
+"max_frac": 0.5,
+"n_unique": 15424902
+}
+},
+{
+"stem": "sub-12_ses-ieeg01_task-ccep_acq-PR3PR46mA100_ieeg",
+"max_abs_err_f32": 6.101082135501201e-05,
+"max_rel_err_f32": 5.958613339544612e-08,
+"quantum": {
+"step": 1.3877787807814457e-17,
+"max_frac": 0.5,
+"n_unique": 13055347
+}
+},
+{
+"stem": "sub-12_ses-ieeg01_task-ccep_acq-PR4PR56mA200_ieeg",
+"max_abs_err_f32": 0.0001065850633494847,
+"max_rel_err_f32": 5.955692102027584e-08,
+"quantum": {
+"step": 2.7755575615628914e-17,
+"max_frac": 0.5,
+"n_unique": 13074714
+}
+}
+]

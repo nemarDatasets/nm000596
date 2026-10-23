@@ -1,0 +1,26 @@
+{
+  "trial_type": {
+    "Levels": {
+      "epoch": "one single-pulse trial: the authors' response window after the pulse (release cod_elecs(i).V column)"
+    }
+  },
+  "epoch": {
+    "Description": "1-based trial index (column of cod_elecs(i).V)"
+  },
+  "electrical_stimulation_site": {
+    "Description": "stimulated contact pair, from the release file name"
+  },
+  "release_stim_label": {
+    "Description": "release file label (stimulation pair plus any extra tokens, e.g. 6mA_200)"
+  },
+  "release_label_extra": {
+    "Description": "tokens after the pair in the release file name (e.g. '6mA_200': current and a second parameter not documented), n/a when none"
+  },
+  "stim_onset_relative_to_epoch_start": {
+    "Description": "time of the stimulation pulse relative to the first sample of the epoch (= -t_win(1)); the pulse itself is not inside the window",
+    "Units": "s"
+  },
+  "sample": {
+    "Description": "0-based sample in the concatenated run"
+  }
+}

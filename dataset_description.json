@@ -1,0 +1,39 @@
+{
+  "Name": "Pulvinar stimulation single-trial CCEP epochs (Bilderbeek et al. 2026; OSF vj29w PulvinarInfluence) - private NEMAR copy, derivative",
+  "BIDSVersion": "1.10.0",
+  "DatasetType": "derivative",
+  "License": "CC-BY-NC-SA-4.0",
+  "Authors": [
+    "Jordan Bilderbeek",
+    "Nicholas M. Gregg",
+    "Yanez-Ramos",
+    "Harvey Huang",
+    "Montoya",
+    "Brunner",
+    "Willie",
+    "Van Gompel",
+    "Gregory A. Worrell",
+    "Kai J. Miller",
+    "Dora Hermes"
+  ],
+  "ReferencesAndLinks": [
+    "https://doi.org/10.1523/jneurosci.1604-25.2026",
+    "https://osf.io/vj29w/"
+  ],
+  "SourceDatasets": [
+    {
+      "URL": "https://osf.io/vj29w/"
+    }
+  ],
+  "HowToAcknowledge": "Cite Bilderbeek J et al., 'Pulvinar Subregions Influence Select Cortical Pathways in Humans', J Neurosci 2026, doi:10.1523/jneurosci.1604-25.2026, and OSF https://osf.io/vj29w/.",
+  "GeneratedBy": [
+    {
+      "Name": "Authors' CCEP / canonical-response (COD) pipeline",
+      "Description": "Single-trial response windows per recorded electrode (cod_elecs(i).V), as released in derivatives/COD."
+    },
+    {
+      "Name": "dep1023d_conv.py",
+      "Description": "cod_elecs(i).V of all electrodes of one stimulation pair written as one epoched BrainVision float32 run; release COD MAT files kept in sourcedata/. Code in code/."
+    }
+  ]
+}

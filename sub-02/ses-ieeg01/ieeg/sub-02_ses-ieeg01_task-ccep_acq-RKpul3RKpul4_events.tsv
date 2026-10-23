@@ -1,0 +1,7 @@
+onset	duration	trial_type	epoch	electrical_stimulation_site	release_stim_label	release_label_extra	stim_onset_relative_to_epoch_start	sample
+0.0	0.996875	epoch	1	RKpul3-RKpul4	RKpul3-RKpul4	n/a	-0.003125	0
+0.996875	0.996875	epoch	2	RKpul3-RKpul4	RKpul3-RKpul4	n/a	-0.003125	4785
+1.99375	0.996875	epoch	3	RKpul3-RKpul4	RKpul3-RKpul4	n/a	-0.003125	9570
+2.990625	0.996875	epoch	4	RKpul3-RKpul4	RKpul3-RKpul4	n/a	-0.003125	14355
+3.9875	0.996875	epoch	5	RKpul3-RKpul4	RKpul3-RKpul4	n/a	-0.003125	19140
+4.984375	0.996875	epoch	6	RKpul3-RKpul4	RKpul3-RKpul4	n/a	-0.003125	23925

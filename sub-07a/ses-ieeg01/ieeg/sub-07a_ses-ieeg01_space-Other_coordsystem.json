@@ -1,0 +1,5 @@
+{
+  "iEEGCoordinateSystem": "Other",
+  "iEEGCoordinateUnits": "n/a",
+  "iEEGCoordinateSystemDescription": "x, y, z exactly as in the release electrodes.tsv (OSF vj29w); the release does not state the space or units (values are of millimetre scale)."
+}

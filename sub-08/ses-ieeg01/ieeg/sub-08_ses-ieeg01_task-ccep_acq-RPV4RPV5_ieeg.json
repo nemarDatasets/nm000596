@@ -1,0 +1,19 @@
+{
+  "TaskName": "ccep",
+  "TaskDescription": "Single-pulse electrical stimulation of the pulvinar / thalamic contact pair RPV4-RPV5 (release label RPV4-RPV5); cortico-cortical / thalamo-cortical evoked potentials (Bilderbeek et al. 2026). Epochs are the authors' single-trial response windows 0.0031-0.9998 s after each pulse.",
+  "SamplingFrequency": 4800.0,
+  "PowerLineFrequency": 60,
+  "SoftwareFilters": "n/a",
+  "iEEGReference": "as in the authors' COD pipeline (not stated in the release)",
+  "iEEGGround": "n/a",
+  "iEEGPlacementScheme": "stereo-EEG including pulvinar/thalamic leads (Bilderbeek et al. 2026)",
+  "SEEGChannelCount": 198,
+  "ECOGChannelCount": 0,
+  "EEGChannelCount": 0,
+  "MiscChannelCount": 0,
+  "ECGChannelCount": 0,
+  "ElectricalStimulation": true,
+  "RecordingType": "epoched",
+  "EpochLength": 0.996875,
+  "RecordingDuration": 11.9625
+}

@@ -1,0 +1,15 @@
+{
+  "SpatialReference": "not stated in the release (OSF vj29w electrodes.tsv; the release also gives MNI coordinates in derivatives/MNIcoordinates, kept in sourcedata/)",
+  "hemisphere": {
+    "Description": "release hemisphere (L/R); release '-' written as n/a"
+  },
+  "seizure_zone": {
+    "Description": "release column seizure_zone, verbatim (clinical zone labels such as IrritativeZone, EarlyPropagationZone)"
+  },
+  "Destrieux_label": {
+    "Description": "release column Destrieux_label (atlas index), verbatim"
+  },
+  "Destrieux_label_text": {
+    "Description": "release column Destrieux_label_text (atlas region name), verbatim"
+  }
+}
