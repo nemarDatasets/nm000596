@@ -1,0 +1,91 @@
+{
+  "version": "2.0",
+  "pipeline_stage": "validated",
+  "authors": {
+    "Jordan Bilderbeek": {},
+    "Nicholas M. Gregg": {
+      "orcid": "0000-0002-6151-043X"
+    },
+    "Yanez-Ramos": {},
+    "Harvey Huang": {
+      "orcid": "0000-0002-0540-697X"
+    },
+    "Montoya": {},
+    "Brunner": {},
+    "Willie": {},
+    "Van Gompel": {},
+    "Gregory A. Worrell": {
+      "orcid": "0000-0003-2916-0553"
+    },
+    "Kai J. Miller": {
+      "orcid": "0000-0002-6687-6422"
+    },
+    "Dora Hermes": {
+      "orcid": "0000-0002-8683-8909"
+    }
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.1523/jneurosci.1604-25.2026",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://github.com/nemarDatasets/nm000596",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://nemar.org/dataset/nm000596",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    }
+  ],
+  "title": "Pulvinar stimulation single-trial CCEP epochs (Bilderbeek et al. 2026; OSF vj29w PulvinarInfluence) - private NEMAR copy, derivative",
+  "license": "CC-BY-NC-SA-4.0",
+  "dataset_type": "derivative",
+  "resource_type_general": "Dataset",
+  "modalities": [
+    "ieeg"
+  ],
+  "resource_type_specific": "iEEG Dataset",
+  "sizes": [
+    "3.85 GB (79 files)"
+  ],
+  "formats": [
+    ".eeg",
+    ".json",
+    ".mat",
+    ".py",
+    ".tsv",
+    ".vhdr",
+    ".vmrk"
+  ],
+  "description": "This derivative dataset contains single-trial cortico-cortical evoked potential (CCEP) response windows recorded with intracranial EEG during electrical stimulation of pulvinar subregions in nine human participants. It is derived from the data of Bilderbeek et al. (2026, J Neurosci) and the OSF project vj29w. Epochs begin just after each stimulation pulse and are stored per recorded electrode, with one run per stimulation pair. It supports analysis of how pulvinar subregions influence selected cortical pathways, and includes electrode metadata and events for each trial.",
+  "methods_description": "Single-trial response windows (samples x trials per electrode) were taken from the authors' canonical-response (COD) pipeline outputs, beginning shortly after each stimulation pulse. They were converted to epoched BrainVision float32 runs, one per subject and stimulation pair, with BIDS electrodes, channels and events files. Sampling rates were 2000, 2048 or 4800 Hz depending on the run.",
+  "keywords": [
+    {
+      "term": "intracranial EEG"
+    },
+    {
+      "term": "cortico-cortical evoked potentials"
+    },
+    {
+      "term": "pulvinar"
+    },
+    {
+      "term": "Electric Stimulation",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004558"
+    },
+    {
+      "term": "single-trial epochs"
+    },
+    {
+      "term": "Thalamus",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D013788"
+    }
+  ],
+  "source_hash": "db5088bbc9c502b853cfaf39b0a9d17a7443cea1b016f73f9c2e868d8aa967b1"
+}
