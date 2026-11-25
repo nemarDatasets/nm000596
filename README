@@ -34,3 +34,7 @@ pulse). They are written here, one run per subject x stimulation pair (`acq-<rel
   channels/electrodes labels (e.g. COD `A1` vs `AR1`); the COD labels are kept verbatim as channel names. The release MNI table
   (`derivatives/MNIcoordinates/ALLSUB_ses-ieeg01_electrodes_HCP22.tsv`) and the release channels.tsv files are in sourcedata/.
 - `PowerLineFrequency` = 60 (Mayo Clinic, USA; Bilderbeek et al.).
+
+## Ethics
+
+Mayo Clinic and Washington University in St. Louis Institutional Review Boards; informed consent from all patients (Bilderbeek et al. 2026, Journal of Neuroscience, doi:10.1523/JNEUROSCI.1604-25.2026, PMC13326864).

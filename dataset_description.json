@@ -1,5 +1,5 @@
 {
-  "Name": "Pulvinar stimulation single-trial CCEP epochs (Bilderbeek et al. 2026; OSF vj29w PulvinarInfluence) - private NEMAR copy, derivative",
+  "Name": "Pulvinar stimulation single-trial cortico-cortical evoked potential epochs",
   "BIDSVersion": "1.10.0",
   "DatasetType": "derivative",
   "License": "CC-BY-NC-SA-4.0",
@@ -18,7 +18,8 @@
   ],
   "ReferencesAndLinks": [
     "https://doi.org/10.1523/jneurosci.1604-25.2026",
-    "https://osf.io/vj29w/"
+    "https://osf.io/vj29w/",
+    "https://doi.org/10.1523/JNEUROSCI.1604-25.2026"
   ],
   "SourceDatasets": [
     {
@@ -35,5 +36,9 @@
       "Name": "dep1023d_conv.py",
       "Description": "cod_elecs(i).V of all electrodes of one stimulation pair written as one epoched BrainVision float32 run; release COD MAT files kept in sourcedata/. Code in code/."
     }
+  ],
+  "Version": "1.0.1",
+  "EthicsApprovals": [
+    "Mayo Clinic and Washington University in St. Louis Institutional Review Boards; informed consent from all patients (Bilderbeek et al. 2026, Journal of Neuroscience, doi:10.1523/JNEUROSCI.1604-25.2026, PMC13326864)."
   ]
 }
