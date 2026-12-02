@@ -1,2 +1,9 @@
+1.0.2 2026-12-02
+  - Enrichment: Name 'Pulvinar stimulation single-trial cortico-cortical evoked potential epochs' -> author title.
+  - Enrichment: README citation section.
+  - Enrichment: README licence/ethics status.
+  - Enrichment: README at-a-glance.
+  - Version in dataset_description.json set to 1.0.2 (was 1.0.1).
+
 1.0.1 2026-11-25
   - Prepare for NEMAR publication: add verified EthicsApprovals, clean dataset Name, and add standard NEMAR BIDS validation workflows.

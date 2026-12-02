@@ -2,6 +2,11 @@
 
 NEMAR BIDS release of OSF project vj29w 'PulvinarInfluence' (https://osf.io/vj29w/). The project is released under CC-BY-NC-SA-4.0.
 
+
+## Citation and contact
+
+Jordan Bilderbeek, Nicholas M. Gregg, Yanez-Ramos, Harvey Huang, Montoya, Brunner, Willie, Van Gompel, Gregory A. Worrell, Kai J. Miller, Dora Hermes. "Pulvinar stimulation single-trial CCEP epochs (OSF vj29w) - DERIVATIVE". https://osf.io/vj29w/. This deposit is a signal-identical BIDS conversion of that release.
+
 ## Source and licence
 - OSF project vj29w "PulvinarInfluence" (Bilderbeek J, Hermes D et al.), data of Bilderbeek J et al., "Pulvinar Subregions
   Influence Select Cortical Pathways in Humans", J Neurosci 2026, doi:10.1523/jneurosci.1604-25.2026.
@@ -38,3 +43,12 @@ pulse). They are written here, one run per subject x stimulation pair (`acq-<rel
 ## Ethics
 
 Mayo Clinic and Washington University in St. Louis Institutional Review Boards; informed consent from all patients (Bilderbeek et al. 2026, Journal of Neuroscience, doi:10.1523/JNEUROSCI.1604-25.2026, PMC13326864).
+
+## Licence and ethics status (2026-12-02)
+
+- Licence recorded for this deposit: CC-BY-NC-SA-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
+- Ethics approvals recorded in dataset_description.json: Mayo Clinic and Washington University in St. Louis Institutional Review Boards; informed consent from all patients (Bilderbeek et al. 2026, Journal of Neuroscience, doi:10.1523/JNEUROSCI.1604-25.2026, PMC13326864)..
+
+## At a glance
+
+- 9 participant(s); task(s): ccep (conversion is signal-identical; details in Conversion below).
