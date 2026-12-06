@@ -2,7 +2,9 @@
   "trial_type": {
     "Levels": {
       "epoch": "one single-pulse trial: the authors' response window after the pulse (release cod_elecs(i).V column)"
-    }
+    },
+    "LongName": "Event category",
+    "Description": "Primary categorisation of each event: the name or label of the event as stored in the source marker or annotation."
   },
   "epoch": {
     "Description": "1-based trial index (column of cod_elecs(i).V)"
@@ -21,6 +23,17 @@
     "Units": "s"
   },
   "sample": {
-    "Description": "0-based sample in the concatenated run"
+    "Description": "0-based sample in the concatenated run",
+    "LongName": "Event sample"
+  },
+  "duration": {
+    "LongName": "Event duration",
+    "Description": "Duration of the event (measured from onset) in seconds. Must be zero, positive, or n/a if unavailable. A zero value indicates an impulse event.",
+    "Units": "s"
+  },
+  "onset": {
+    "LongName": "Event onset",
+    "Description": "Onset (in seconds) of the event, measured from the beginning of the acquisition of the first data point stored in the corresponding recording file. Negative onsets account for events before the first stored data point.",
+    "Units": "s"
   }
 }
