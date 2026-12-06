@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Pulvinar stimulation single-trial CCEP epochs (OSF vj29w) - DERIVATIVE",
-  "description": "This derivative dataset provides single-trial cortico-cortical evoked potential (CCEP) response windows recorded with intracranial EEG during electrical stimulation of the pulvinar in nine patients. Epochs are stored as BrainVision float32 runs, one per subject and stimulation pair, together with electrode information and event timing. It is a BIDS conversion of the OSF project vj29w that accompanies a study of how pulvinar subregions influence selected cortical pathways in humans.",
-  "methods_description": "Single-trial response windows (samples x trials) per recorded electrode begin just after each stimulation pulse and exclude the pulse itself. Sampling rates are 2000, 2048 or 4800 Hz. Data were recorded at Mayo Clinic and are written as epoched BrainVision float32 files, with electrode metadata from the release electrodes.tsv.",
+  "description": "Single-trial cortico-cortical evoked potential (CCEP) response windows recorded with intracranial EEG during electrical stimulation of the human pulvinar. The data are a signal-identical BIDS derivative conversion of the OSF project vj29w, covering 9 patients, 26 stimulation-pair runs and 524 epochs. They accompany a study of how pulvinar subregions influence select cortical pathways in humans.",
+  "methods_description": "Per-electrode single-trial response windows (samples x trials) begin just after each stimulation pulse and were taken from the authors' canonical-response (COD) pipeline. They were written as epoched float32 BrainVision runs, one run per subject and stimulation pair. Sampling rates are 2000, 2048 or 4800 Hz. Recordings were made at Mayo Clinic.",
   "license": "CC-BY-NC-SA-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -48,7 +48,7 @@
       "value_uri": "http://id.nlm.nih.gov/mesh/D013788"
     },
     {
-      "term": "epilepsy"
+      "term": "single-trial epochs"
     }
   ],
   "related_identifiers": [
@@ -65,6 +65,11 @@
     {
       "identifier": "https://nemar.org/dataset/nm000596",
       "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "10.1523/JNEUROSCI.1604-25.2026",
+      "identifier_type": "DOI",
       "relation_type": "IsDescribedBy"
     }
   ],
@@ -87,5 +92,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "75c083c14929acc1c117811ff091574969f8fa04269ec6c077b746303576c8a1"
+  "source_hash": "9a24cdac198770b3508c82ab5cc1213b733da60dc341944dbc51ac0121d37d7a"
 }
