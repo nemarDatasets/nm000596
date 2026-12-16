@@ -5,7 +5,7 @@ NEMAR BIDS release of OSF project vj29w 'PulvinarInfluence' (https://osf.io/vj29
 
 ## Citation and contact
 
-Jordan Bilderbeek, Nicholas M. Gregg, Yanez-Ramos, Harvey Huang, Montoya, Brunner, Willie, Van Gompel, Gregory A. Worrell, Kai J. Miller, Dora Hermes. "Pulvinar stimulation single-trial CCEP epochs (OSF vj29w) - DERIVATIVE". https://osf.io/vj29w/. This deposit is a signal-identical BIDS conversion of that release.
+Jordan Bilderbeek, Nicholas M. Gregg, Yanez-Ramos, Harvey Huang, Montoya, Brunner, Willie, Van Gompel, Gregory A. Worrell, Kai J. Miller, Dora Hermes. "Pulvinar stimulation single-trial CCEP epochs (OSF vj29w) - DERIVATIVE". https://osf.io/vj29w/. This deposit is a converted from upstream recordings BIDS conversion of that release.
 
 ## Source and licence
 - OSF project vj29w "PulvinarInfluence" (Bilderbeek J, Hermes D et al.), data of Bilderbeek J et al., "Pulvinar Subregions
@@ -51,4 +51,4 @@ Mayo Clinic and Washington University in St. Louis Institutional Review Boards; 
 
 ## At a glance
 
-- 9 participant(s); task(s): ccep (conversion is signal-identical; details in Conversion below).
+- 9 participant(s); task(s): ccep (conversion is converted from upstream recordings; details in Conversion below).
