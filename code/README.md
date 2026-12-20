@@ -1,9 +1,17 @@
 # Conversion code
 
-## Shipped helpers and provenance (close-out, 3 Nov 2026)
+## Files
 
-Conversion scripts: `code/dep1023d_conv.py`.
+- `convert_to_bids.py`: conversion script. Usage: `python convert_to_bids.py osf <out_tree>` (modes `weiss`, `mrc`, `osf`). Prints `CONVERT_DONE` when every run reads back exactly.
+- `bids_common.py`: helper functions (TSV/JSON writers, BrainVision header writer, MAT header scrubbing, electrode helpers). The root directory is read from the `R` environment variable.
+- `conversion_report.json`: per-run report (channels, sampling rate, trials, round-trip check, MD5).
+- `precision_report.json`: per-run float32 rounding check against the release float64 values.
+- `summary.json`: run-level summary of the conversion.
+
+## Requirements
 
 Third-party Python packages imported (not shipped): `h5py`, `mne`, `numpy`, `scipy`. Every other import resolves to the Python standard library or to a file in this `code/` folder.
 
-The scripts contain absolute paths of the conversion environment; `PATHS.md` lists each one and what to use instead. The scripts themselves are unchanged.
+## Paths
+
+The scripts use placeholders (`<PATH_TO_DATA>`, `<PATH_TO_WORK>`) where the release input and scratch locations go. `PATHS.md` lists each placeholder, its line and what to substitute.

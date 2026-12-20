@@ -34,11 +34,11 @@
       "Description": "Single-trial response windows per recorded electrode (cod_elecs(i).V), as released in derivatives/COD."
     },
     {
-      "Name": "dep1023d_conv.py",
+      "Name": "convert_to_bids.py",
       "Description": "cod_elecs(i).V of all electrodes of one stimulation pair written as one epoched BrainVision float32 run; release COD MAT files kept in sourcedata/. Code in code/."
     }
   ],
-  "Version": "1.0.3",
+  "Version": "1.0.4",
   "EthicsApprovals": [
     "Mayo Clinic and Washington University in St. Louis Institutional Review Boards; informed consent from all patients (Bilderbeek et al. 2026, Journal of Neuroscience, doi:10.1523/JNEUROSCI.1604-25.2026, PMC13326864)."
   ]

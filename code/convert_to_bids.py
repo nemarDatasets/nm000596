@@ -1,5 +1,4 @@
-"""dep1023d (Bruno 2026-10-23 18:42 CEST "epoch data can count! if there is timeseries, count!!!"; 18:23 "private, and yes
-preprocessed"): clip/epoch-only releases -> PRIVATE, never-published BIDS-iEEG DERIVATIVE trees.
+"""Convert clip- and epoch-only releases into BIDS-iEEG DERIVATIVE trees (modes: weiss, mrc, osf).
 
   weiss : Zenodo 1242647 (Weiss 2018, intra-operative ECoG HFO detection, CC-BY-4.0). dsp_/meta_dsp_MSEL_<pt>_OR_bp_<n>.mat =
           DSP_data_bp structs with single-channel clips around detected ripples / fast ripples (ripple_clip, fripple_clip:
@@ -7,7 +6,7 @@ preprocessed"): clip/epoch-only releases -> PRIVATE, never-published BIDS-iEEG D
           The block recordings themselves are NOT in the release. Distinct clip sets (dsp_ and meta_dsp_ copies of one block are
           usually identical; identical copies are written once) -> one run per (patient, block[, version], bipolar channel):
           that channel's clips concatenated in release order (ripple clips, then fast-ripple clips), events = one row per clip.
-  mrc   : d3-mrc-conflict (Patai et al., MRC BNDU 'Human LFP recordings from STN during sequential conflict task',
+  mrc   : mrc-conflict (Patai et al., MRC BNDU 'Human LFP recordings from STN during sequential conflict task',
           CC-BY-NC-4.0). FieldTrip rpt_chan_time arrays per patient: SOURCE/*_raw_source_timecourse.mat (6 MEG LCMV virtual
           channels + 6 STN LFP channels, 150 Hz, -1..1 s around the cue) and BETA_LFP / THETA_LFP/*_allchans_cue.mat (STN
           only, 20 Hz, -0.5..0.8 s). STN channels only -> runs acq-broadband / acq-beta / acq-theta (trials concatenated);
@@ -15,7 +14,7 @@ preprocessed"): clip/epoch-only releases -> PRIVATE, never-published BIDS-iEEG D
 Values: float32 BrainVision; every run is read back and compared with the float32 cast of the release float64 values; the
 number of release values that are not exactly representable in float32 is reported; the release MAT files are kept in
 sourcedata/ with data bytes identical (only the MAT text-header creation day set to 01), so nothing is lost.
-Usage: python dep1023d_conv.py weiss|mrc <out_tree>     Prints CONVERT_DONE when every run reads back exactly.
+Usage: python convert_to_bids.py weiss|mrc <out_tree>     Prints CONVERT_DONE when every run reads back exactly.
 """
 import glob, hashlib, json, os, re, shutil, sys
 
@@ -23,9 +22,9 @@ import numpy as np
 import scipy.io as sio
 import h5py
 
-R = "/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005"
-sys.path.insert(0, f"{R}/harness")
-from b3w3_common import wjson, wtsv, write_vhdr, scrub_mat_header, add_electrodes_na  # noqa: E402
+R = "<PATH_TO_DATA>"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bids_common import wjson, wtsv, write_vhdr, scrub_mat_header, add_electrodes_na  # noqa: E402
 import mne  # noqa: E402
 
 mne.set_log_level("ERROR")
@@ -83,7 +82,7 @@ def quantum(x):
 
 
 # ================================================================================================ weiss
-WS = f"{R}/work/dep1023b/zen-1242647/sourcedata_zenodo"
+WS = "<PATH_TO_WORK>/zenodo-1242647/sourcedata_zenodo"
 WFS = 2000.0
 
 
@@ -202,7 +201,7 @@ def weiss():
                 stem = f"{sub}_task-intraop_acq-{acq}_run-{int(blk)}_ieeg"
                 X = np.concatenate([np.asarray(c, dtype=np.float64) for _, c, _, _, _ in clips])[:, None]
                 rt, ninex, mok = write_run(D, stem, X, WFS, [ch],
-                                           f"dep1023d_conv.py: Zenodo 1242647 {fl[0]} channel {ch}: {len(clips)} HFO-centred clips concatenated (release order)")
+                                           f"convert_to_bids.py: Zenodo 1242647 {fl[0]} channel {ch}: {len(clips)} HFO-centred clips concatenated (release order)")
                 ev = []; p0 = 0
                 for kind, c, a, e, j in clips:
                     n = len(c); nclips += 1
@@ -273,21 +272,18 @@ def weiss():
         "sample": {"Description": "0-based first sample of the clip in this concatenated run"}})
     hrs = clip_secs / 3600
     rec = "10.5281/zenodo.1242647"
-    priv = ("Private NEMAR copy of Zenodo record 10.5281/zenodo.1242647; do not publish. The record is openly released under "
-            "CC-BY-4.0; this copy was deposited as a PRIVATE, never-published NEMAR dataset by decision of Bruno Aristimunha "
-            "(October 2026: \"push everything to nemar private\"; 23 October: epoched/clip time series count). Publication, "
-            "release or any change of visibility is not authorised for this copy.")
+    priv = ("Derivative BIDS conversion of Zenodo record 10.5281/zenodo.1242647 (Weiss et al. 2018); the record is released under CC-BY-4.0.")
     wjson(os.path.join(OUT, "dataset_description.json"), {
-        "Name": "Intra-operative ECoG HFO-centred clips (Weiss et al. 2018, Zenodo 1242647) - private NEMAR copy, derivative",
+        "Name": "Intra-operative ECoG HFO-centred clips (Weiss et al. 2018, Zenodo 1242647) - DERIVATIVE",
         "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0",
         "Authors": ["Shennan Weiss"],
         "HowToAcknowledge": "Cite the Zenodo record doi:10.5281/zenodo.1242647 (Weiss S, 2018) and Weiss SA et al., 'Visually validated semi-automatic high-frequency oscillation detection aides the delineation of epileptogenic regions during intra-operative electrocorticography', Clinical Neurophysiology 2018, doi:10.1016/j.clinph.2018.06.030.",
         "ReferencesAndLinks": ["https://doi.org/10.5281/zenodo.1242647", "https://doi.org/10.1016/j.clinph.2018.06.030"],
         "SourceDatasets": [{"DOI": "doi:10.5281/zenodo.1242647", "URL": "https://zenodo.org/records/1242647"}],
         "GeneratedBy": [{"Name": "Authors' HFO detection pipeline (release DSP_data_bp structs)", "Description": "Single-channel clips around detected ripples and fast ripples, bipolar montage, 2000 Hz, as released."},
-                        {"Name": "dep1023d_conv.py", "Description": "Clips concatenated per (patient, block, channel) into BrainVision float32 runs; release files kept in sourcedata/. Code in code/."}]})
+                        {"Name": "convert_to_bids.py", "Description": "Clips concatenated per (patient, block, channel) into BrainVision float32 runs; release files kept in sourcedata/. Code in code/."}]})
     ndup = sum(len(fl) - 1 for _, fl in sets.values())
-    open(os.path.join(OUT, "README"), "w").write(f"""# Intra-operative ECoG: HFO-centred clips (Weiss et al. 2018) - PRIVATE NEMAR COPY, DERIVATIVE
+    open(os.path.join(OUT, "README"), "w").write(f"""# Intra-operative ECoG: HFO-centred clips (Weiss et al. 2018) - DERIVATIVE
 
 {priv}
 
@@ -341,7 +337,7 @@ not analyse a run as a continuous signal, and do not compute rates, background s
 
 
 # ================================================================================================ mrc
-MB = f"{R}/work/d3-mrc-conflict/extracted/humanLFPconflicttask/humanLFPconflicttask"
+MB = "<PATH_TO_WORK>/mrc-conflict/extracted/humanLFPconflicttask/humanLFPconflicttask"
 
 
 def ft_load(p):
@@ -381,7 +377,7 @@ def mrc():
             z = int(np.argmin(np.abs(t))); assert abs(t[z]) < 0.5 / fs, (src, t[z])
             X = np.ascontiguousarray(np.transpose(tr, (0, 2, 1)).reshape(ntr * ns, nch))
             stem = f"{sub}_task-conflict_acq-{acq}_ieeg"
-            rt, ninex, mok = write_run(D, stem, X, fs, names, f"dep1023d_conv.py: MRC BNDU humanLFPconflicttask {os.path.relpath(src, MB)} STN channels, trials concatenated")
+            rt, ninex, mok = write_run(D, stem, X, fs, names, f"convert_to_bids.py: MRC BNDU humanLFPconflicttask {os.path.relpath(src, MB)} STN channels, trials concatenated")
             back = np.fromfile(os.path.join(D, stem + ".eeg"), dtype="<f4").reshape(ntr, ns, nch)
             rt = rt and bool(np.array_equal(np.transpose(back, (0, 2, 1)), tr.astype("<f4")))
             badset = set(F["bad"])
@@ -451,13 +447,9 @@ def mrc():
         "seq_ind": {"Description": "release seq{i}.ind"}, "response": {"Description": "release seq{i}.resp (e.g. Left_correct)"},
         "in_release_bad_list": {"Description": "1 when the epoch index is listed in the release variable 'bad' of this file (meaning not documented); epochs are not removed"},
         "sample": {"Description": "0-based sample in the concatenated run"}})
-    priv = ("Private NEMAR copy of the MRC BNDU Data Sharing Platform (University of Oxford) record 'Human LFP recordings from STN "
-            "during sequential conflict task' (doi:10.5287/bodleian:DEj58DYPb); do not publish. The record is released under "
-            "CC BY-NC 4.0 behind the platform's login and download form; this copy was deposited as a PRIVATE, never-published "
-            "NEMAR dataset by decision of Bruno Aristimunha (October 2026: \"push everything to nemar private\"; 23 October: "
-            "epoched time series count). Publication, release or any change of visibility is not authorised for this copy.")
+    priv = ("Derivative BIDS conversion of MRC BNDU Data Sharing Platform record doi:10.5287/bodleian:DEj58DYPb; the record is released under CC BY-NC 4.0.")
     wjson(os.path.join(OUT, "dataset_description.json"), {
-        "Name": "STN LFP epochs during a sequential conflict task (Patai, Litvak, Bogacz et al.; MRC BNDU) - private NEMAR copy, derivative",
+        "Name": "STN LFP epochs during a sequential conflict task (Patai, Litvak, Bogacz et al.; MRC BNDU) - DERIVATIVE",
         "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-NC-4.0",
         "Authors": ["Rafal Bogacz", "Vladimir Litvak", "Ashwini Oswal", "Simon Little", "David Pedrosa", "Damian Herz", "Viswas Dayal", "E. Zita Patai"],
         "HowToAcknowledge": "Cite the MRC BNDU record doi:10.5287/bodleian:DEj58DYPb and Patai EZ et al., bioRxiv doi:10.1101/2020.06.09.141713 (and its journal version).",
@@ -466,10 +458,10 @@ def mrc():
                                "https://www.biorxiv.org/content/10.1101/2020.06.09.141713v1", "https://github.com/zits69/MOUSE_LFPMEG"],
         "SourceDatasets": [{"DOI": "doi:10.5287/bodleian:DEj58DYPb", "URL": "https://data.mrc.ox.ac.uk/data-set/human-lfp-recordings-stn-during-sequential-conflict-task"}],
         "GeneratedBy": [{"Name": "Authors' FieldTrip pipeline", "Description": "Downsampled to 150 Hz, 48-52 Hz band-stop, MEG LCMV beamforming, epoched around the cue; beta/theta band signals (release description)."},
-                        {"Name": "dep1023d_conv.py", "Description": "STN channels of each release array: trials concatenated into BrainVision float32 runs; release MAT files kept in sourcedata/. Code in code/."}]})
+                        {"Name": "convert_to_bids.py", "Description": "STN channels of each release array: trials concatenated into BrainVision float32 runs; release MAT files kept in sourcedata/. Code in code/."}]})
     bb = [r for r in recs if r["acq"] == "broadband"]
     ntr = sum(r["n_trials"] for r in bb)
-    open(os.path.join(OUT, "README"), "w").write(f"""# STN LFP epochs during a sequential conflict task (MRC BNDU) - PRIVATE NEMAR COPY, DERIVATIVE
+    open(os.path.join(OUT, "README"), "w").write(f"""# STN LFP epochs during a sequential conflict task (MRC BNDU) - DERIVATIVE
 
 {priv}
 
@@ -519,8 +511,8 @@ release order into one run per signal view (`RecordingType` = epoched), so runs 
     return recs, subs, hrs_bb, src_ok, extra
 
 
-# ================================================================================================ osf (d3-osf-vj29w)
-OB = f"{R}/work/d3-osf-vj29w/sourcedata_dl/files/pulvinar_osf"
+# ================================================================================================ osf (vj29w)
+OB = "<PATH_TO_WORK>/osf-vj29w/sourcedata_dl/files/pulvinar_osf"
 
 
 EL_FIX = {"size_NaN": 0, "hemisphere_dash": 0}
@@ -555,7 +547,7 @@ def osf():
             X = np.ascontiguousarray(np.stack(Vs, axis=2).transpose(1, 0, 2).reshape(ntr * ns, len(names)))  # trial-major
             units = ["µV"] * len(names)  # every channel of the release channels.tsv files is in µV
             stem = f"{sub}_ses-ieeg01_task-ccep_acq-{acq}_ieeg"
-            rt, ninex, mok = write_run(D, stem, X, fs, names, f"dep1023d_conv.py: OSF vj29w derivatives/COD/{sub}/{os.path.basename(p)} cod_elecs(i).V, trials concatenated", units=units)
+            rt, ninex, mok = write_run(D, stem, X, fs, names, f"convert_to_bids.py: OSF vj29w derivatives/COD/{sub}/{os.path.basename(p)} cod_elecs(i).V, trials concatenated", units=units)
             back = np.fromfile(os.path.join(D, stem + ".eeg"), dtype="<f4").reshape(ntr, ns, len(names))
             rt = rt and all(np.array_equal(back[:, :, i].T, Vs[i].astype("<f4")) for i in range(len(names)))
             ev = []
@@ -619,21 +611,18 @@ def osf():
         "release_label_extra": {"Description": "tokens after the pair in the release file name (e.g. '6mA_200': current and a second parameter not documented), n/a when none"},
         "stim_onset_relative_to_epoch_start": {"Description": "time of the stimulation pulse relative to the first sample of the epoch (= -t_win(1)); the pulse itself is not inside the window", "Units": "s"},
         "sample": {"Description": "0-based sample in the concatenated run"}})
-    dd = json.load(open(f"{R}/work/dep1022/d3-osf-vj29w/bids/dataset_description.json"))
-    dd.update({"Name": "Pulvinar stimulation single-trial CCEP epochs (Bilderbeek et al. 2026; OSF vj29w PulvinarInfluence) - private NEMAR copy, derivative",
+    dd = json.load(open("<PATH_TO_WORK>/osf-vj29w/bids/dataset_description.json"))
+    dd.update({"Name": "Pulvinar stimulation single-trial CCEP epochs (OSF vj29w) - DERIVATIVE",
                "DatasetType": "derivative", "License": "CC-BY-NC-SA-4.0",
                "HowToAcknowledge": "Cite Bilderbeek J et al., 'Pulvinar Subregions Influence Select Cortical Pathways in Humans', J Neurosci 2026, doi:10.1523/jneurosci.1604-25.2026, and OSF https://osf.io/vj29w/.",
-               "SourceDatasets": [{"URL": "https://osf.io/vj29w/"}],
+               "Version": "1.0.4", "SourceDatasets": [{"URL": "https://osf.io/vj29w/", "Version": "1"}],
                "GeneratedBy": [{"Name": "Authors' CCEP / canonical-response (COD) pipeline", "Description": "Single-trial response windows per recorded electrode (cod_elecs(i).V), as released in derivatives/COD."},
-                               {"Name": "dep1023d_conv.py", "Description": "cod_elecs(i).V of all electrodes of one stimulation pair written as one epoched BrainVision float32 run; release COD MAT files kept in sourcedata/. Code in code/."}]})
+                               {"Name": "convert_to_bids.py", "Description": "cod_elecs(i).V of all electrodes of one stimulation pair written as one epoched BrainVision float32 run; release COD MAT files kept in sourcedata/. Code in code/."}]})
     wjson(os.path.join(OUT, "dataset_description.json"), dd)
     hrs = secs / 3600
     fss = sorted({r["fs"] for r in recs})
-    priv = ("Private NEMAR copy of OSF project vj29w 'PulvinarInfluence' (https://osf.io/vj29w/); do not publish. The project is "
-            "released under CC-BY-NC-SA-4.0; this copy was deposited as a PRIVATE, never-published NEMAR dataset by decision of Bruno "
-            "Aristimunha (October 2026: \"push everything to nemar private\"; 23 October: epoched time series count). Publication, "
-            "release or any change of visibility is not authorised for this copy.")
-    open(os.path.join(OUT, "README"), "w").write(f"""# Pulvinar stimulation single-trial CCEP epochs (OSF vj29w) - PRIVATE NEMAR COPY, DERIVATIVE
+    priv = ("Derivative BIDS conversion of OSF project vj29w 'PulvinarInfluence' (https://osf.io/vj29w/); the project is released under CC-BY-NC-SA-4.0 (see LICENSE). Distinct from the companion J Neurosci publication doi:10.1523/jneurosci.1604-25.2026.")
+    open(os.path.join(OUT, "README"), "w").write(f"""# Pulvinar stimulation single-trial CCEP epochs (OSF vj29w) - DERIVATIVE
 
 {priv}
 
@@ -682,7 +671,7 @@ if __name__ == "__main__":
     fn = {"weiss": weiss, "mrc": mrc, "osf": osf}[MODE]
     recs, subs, hrs, src_ok, extra = fn()
     os.makedirs(os.path.join(OUT, "code"), exist_ok=True)
-    for f in (os.path.abspath(__file__), f"{R}/harness/b3w3_common.py"):
+    for f in (os.path.abspath(__file__), os.path.join(os.path.dirname(os.path.abspath(__file__)), "bids_common.py")):
         shutil.copy(f, os.path.join(OUT, "code", os.path.basename(f)))
     json.dump(recs, open(os.path.join(OUT, "code", "conversion_report.json"), "w"), indent=0, default=str)
     json.dump(QD, open(os.path.join(OUT, "code", "precision_report.json"), "w"), indent=0, default=str)

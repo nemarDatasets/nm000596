@@ -1,12 +1,14 @@
-# Absolute paths in `code/` (close-out, 3 Nov 2026)
+# Placeholder paths in `code/`
 
-The conversion scripts were run on Voyager (SDSC) inside Kubernetes Jobs and keep the paths of that environment. They are listed here instead of being edited, so the scripts stay exactly as run. To re-run a script, replace each path with the location named in the last column.
+The conversion scripts read the release input and write scratch files at locations that are not included in the dataset. Each location is a placeholder. To re-run a script, replace each placeholder with the location named in the last column.
 
-| file | line | path as written | what it is / what to use |
+| file | line | placeholder | what to use instead |
 |---|---|---|---|
-| `code/b3w3_common.py` | 5 | `/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005` | campaign root on Voyager (`$R`/`W`); replace with your own working directory |
-| `code/dep1023d_conv.py` | 26 | `/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005` | campaign root on Voyager (`$R`/`W`); replace with your own working directory |
-| `code/dep1023d_conv.py` | 86 | `/work/dep1023b/zen-1242647/sourcedata_zenodo` | scratch directory inside the Kubernetes Job (emptyDir); any temporary directory works |
-| `code/dep1023d_conv.py` | 344 | `/work/d3-mrc-conflict/extracted/humanLFPconflicttask/humanLFPconflicttask` | scratch directory inside the Kubernetes Job (emptyDir); any temporary directory works |
-| `code/dep1023d_conv.py` | 523 | `/work/d3-osf-vj29w/sourcedata_dl/files/pulvinar_osf` | scratch directory inside the Kubernetes Job (emptyDir); any temporary directory works |
-| `code/dep1023d_conv.py` | 622 | `/work/dep1022/d3-osf-vj29w/bids/dataset_description.json` | scratch directory inside the Kubernetes Job (emptyDir); any temporary directory works |
+| `code/bids_common.py` | 5 | `<PATH_TO_DATA>` (default of env var `R`) | directory that holds the release input; or set `R` in the environment |
+| `code/convert_to_bids.py` | 25 | `<PATH_TO_DATA>` | same root directory as `R` |
+| `code/convert_to_bids.py` | 85 | `<PATH_TO_WORK>/zenodo-1242647/sourcedata_zenodo` | local copy of the Zenodo 1242647 release (weiss mode) |
+| `code/convert_to_bids.py` | 340 | `<PATH_TO_WORK>/mrc-conflict/extracted/humanLFPconflicttask/humanLFPconflicttask` | extracted MRC BNDU release (mrc mode) |
+| `code/convert_to_bids.py` | 515 | `<PATH_TO_WORK>/osf-vj29w/sourcedata_dl/files/pulvinar_osf` | local copy of OSF project vj29w files (osf mode) |
+| `code/convert_to_bids.py` | 614 | `<PATH_TO_WORK>/osf-vj29w/bids/dataset_description.json` | a dataset_description.json to start from (osf mode) |
+
+Any temporary directory works for the `<PATH_TO_WORK>` entries.
