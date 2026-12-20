@@ -13,8 +13,7 @@ Jordan Bilderbeek, Nicholas M. Gregg, Yanez-Ramos, Harvey Huang, Montoya, Brunne
 - The OSF project has no README and no continuous iEEG: per subject only electrodes.tsv / channels.tsv, plus derivatives.
 
 ## Why this is a DERIVATIVE dataset
-The only voltage time series in the release are the authors' single-trial response windows in
-`derivatives/COD/sub-*/<sub>_<pair>[_...]_COD.mat`: per recorded electrode `cod_elecs(i).V` = samples x trials, starting
+The only voltage time series in the release are the authors' single-trial response windows from the upstream COD files (stored in `sourcedata/osf-vj29w/derivatives/COD/sub-*/`): per recorded electrode `cod_elecs(i).V` = samples x trials, starting
 just after each stimulation pulse. The first sample of each window lies 0.0031-0.0155 s after the pulse and the last sample
 0.9995-0.9998 s after it (per file, from `t_win`); the pulse itself is never inside the window. They are written here, one run per subject x stimulation pair (`acq-<release label>`), trials concatenated
 (`RecordingType` = epoched): runs are discontinuous at every trial boundary. The other COD fields (`cod`, `p_val`, `snr`,
@@ -65,7 +64,7 @@ just after each stimulation pulse. The first sample of each window lies 0.0031-0
   labels), as `space-Other` (the release does not state the space or units); only `size` 'NaN' (191 cells) and
   `hemisphere` '-' (254 cells) are written as n/a. In sub-03 the COD electrode labels differ from the release
   channels/electrodes labels (e.g. COD `A1` vs `AR1`); the COD labels are kept verbatim as channel names. The release MNI table
-  (`derivatives/MNIcoordinates/ALLSUB_ses-ieeg01_electrodes_HCP22.tsv`) and the release channels.tsv files are in sourcedata/.
+  (`sourcedata/osf-vj29w/derivatives/MNIcoordinates/ALLSUB_ses-ieeg01_electrodes_HCP22.tsv`) and the release channels.tsv files are in sourcedata/.
 - `PowerLineFrequency` = 60 (Mayo Clinic, USA; Bilderbeek et al.).
 
 ## Conversion

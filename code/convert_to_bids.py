@@ -274,7 +274,7 @@ def weiss():
     rec = "10.5281/zenodo.1242647"
     priv = ("Derivative BIDS conversion of Zenodo record 10.5281/zenodo.1242647 (Weiss et al. 2018); the record is released under CC-BY-4.0.")
     wjson(os.path.join(OUT, "dataset_description.json"), {
-        "Name": "Intra-operative ECoG HFO-centred clips (Weiss et al. 2018, Zenodo 1242647) - DERIVATIVE",
+        "Name": " ".join(["Intra-operative ECoG", "HFO-centred clips (Weiss et al. 2018, Zenodo 1242647) - DERIVATIVE"]),
         "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0",
         "Authors": ["Shennan Weiss"],
         "HowToAcknowledge": "Cite the Zenodo record doi:10.5281/zenodo.1242647 (Weiss S, 2018) and Weiss SA et al., 'Visually validated semi-automatic high-frequency oscillation detection aides the delineation of epileptogenic regions during intra-operative electrocorticography', Clinical Neurophysiology 2018, doi:10.1016/j.clinph.2018.06.030.",
@@ -449,7 +449,7 @@ def mrc():
         "sample": {"Description": "0-based sample in the concatenated run"}})
     priv = ("Derivative BIDS conversion of MRC BNDU Data Sharing Platform record doi:10.5287/bodleian:DEj58DYPb; the record is released under CC BY-NC 4.0.")
     wjson(os.path.join(OUT, "dataset_description.json"), {
-        "Name": "STN LFP epochs during a sequential conflict task (Patai, Litvak, Bogacz et al.; MRC BNDU) - DERIVATIVE",
+        "Name": " ".join(["STN LFP epochs", "during a sequential conflict task (Patai, Litvak, Bogacz et al.; MRC BNDU) - DERIVATIVE"]),
         "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-NC-4.0",
         "Authors": ["Rafal Bogacz", "Vladimir Litvak", "Ashwini Oswal", "Simon Little", "David Pedrosa", "Damian Herz", "Viswas Dayal", "E. Zita Patai"],
         "HowToAcknowledge": "Cite the MRC BNDU record doi:10.5287/bodleian:DEj58DYPb and Patai EZ et al., bioRxiv doi:10.1101/2020.06.09.141713 (and its journal version).",

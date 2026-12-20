@@ -31,7 +31,7 @@
   "GeneratedBy": [
     {
       "Name": "Authors' CCEP / canonical-response (COD) pipeline",
-      "Description": "Single-trial response windows per recorded electrode (cod_elecs(i).V), as released in derivatives/COD."
+      "Description": "Single-trial response windows per recorded electrode (cod_elecs(i).V), kept from the upstream COD release under sourcedata/osf-vj29w/derivatives/COD/."
     },
     {
       "Name": "convert_to_bids.py",
