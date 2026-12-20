@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "pipeline_stage": "enriched",
+  "pipeline_stage": "validated",
   "title": "Pulvinar stimulation single-trial CCEP epochs (OSF vj29w) - DERIVATIVE",
-  "description": "Single-trial cortico-cortical evoked potential (CCEP) response windows recorded with intracranial EEG during electrical stimulation of pulvinar subregions in epilepsy patients. The derivative BIDS conversion of OSF project vj29w contains 9 participants, 26 stimulation-pair runs and 524 trials, stored as epoched BrainVision float32 files. It accompanies a study of how pulvinar subregions influence select cortical pathways in humans.",
-  "methods_description": "Intracranial EEG was recorded at Mayo Clinic and Washington University in St. Louis during single-pulse electrical stimulation of pulvinar electrode pairs. Single-trial response windows (about 1 s after each pulse, sampled at 2000, 2048 or 4800 Hz) per recorded electrode were taken from the authors' canonical-response (COD) pipeline outputs and written as one epoched run per participant and stimulation pair.",
+  "description": "Derivative BIDS conversion of the OSF project 'PulvinarInfluence' (vj29w), containing single-trial cortico-cortical evoked potential (CCEP) response windows recorded with intracranial EEG during electrical stimulation of pulvinar subregions in 9 epilepsy patients. Per-electrode epoched windows following each stimulation pulse are stored as BrainVision float32 runs, one per stimulation pair (26 runs, 524 trials), alongside electrode metadata. The data support the study of how pulvinar subregions influence selected cortical pathways in humans.",
+  "methods_description": "Stimulation of pulvinar electrode pairs with intracranial recording from projection electrodes at Mayo Clinic. Single-trial response windows (about 0.003-1 s after each pulse, sampled at 2000, 2048 or 4800 Hz) from the authors' canonical-response (COD) pipeline were written as epoched BrainVision float32 files, one run per subject and stimulation pair, with events and electrode tables in BIDS.",
   "license": "CC-BY-NC-SA-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -68,11 +68,6 @@
       "identifier": "https://nemar.org/dataset/nm000596",
       "identifier_type": "URL",
       "relation_type": "IsDescribedBy"
-    },
-    {
-      "identifier": "10.1523/JNEUROSCI.1604-25.2026",
-      "identifier_type": "DOI",
-      "relation_type": "IsDescribedBy"
     }
   ],
   "resource_type_general": "Dataset",
@@ -95,5 +90,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "4d688e3907c2e6ab84ed6f0820892e6a0f3eff63c416c386d6a7731bd4876adc"
+  "source_hash": "86b6084087edcb6048c43d1de0f7910c56b98883d1db1d598c262948545f4628"
 }
