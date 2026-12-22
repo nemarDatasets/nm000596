@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Pulvinar stimulation single-trial CCEP epochs (OSF vj29w) - DERIVATIVE",
-  "description": "Single-trial cortico-cortical evoked potential (CCEP) response windows recorded with intracranial EEG during electrical stimulation of pulvinar subregions in epilepsy patients. The derivative BIDS conversion contains 9 participants, 26 runs and 524 trials of epoched data, taken from the authors' canonical-response (COD) pipeline output. It accompanies a study of how pulvinar subregions influence select cortical pathways in humans.",
-  "methods_description": "Intracranial EEG was recorded at Mayo Clinic during bipolar electrical stimulation of pulvinar electrode pairs. Single-trial response windows (about 1 s after each pulse) per recorded electrode were taken from the upstream COD files and written as epoched BrainVision float32 runs, one run per subject and stimulation pair. Sampling rates were 2000, 2048 or 4800 Hz.",
+  "title": "PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs",
+  "description": "A BIDS derivative release of single-trial cortico-cortical evoked potential (CCEP) response windows recorded with intracranial EEG during electrical stimulation of pulvinar subregions in 9 patients. It contains 26 runs (one per stimulation pair) with 524 epoched trials, converted from the authors' canonical-response (COD) files in the OSF project vj29w. The data support investigation of how pulvinar subregions influence select cortical pathways in humans.",
+  "methods_description": "Single-trial response windows (about 1 s starting just after each stimulation pulse) were taken per recorded electrode from the authors' COD files and written as epoched BrainVision float32 runs, one per subject and stimulation pair. Sampling rates were 2000, 2048 or 4800 Hz. Electrode tables are included verbatim from the release. Patient recordings were made at Mayo Clinic with 60 Hz power line frequency.",
   "license": "CC-BY-NC-SA-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -40,7 +40,9 @@
       "term": "pulvinar"
     },
     {
-      "term": "electrical stimulation"
+      "term": "Electric Stimulation",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004558"
     },
     {
       "term": "Thalamus",
@@ -48,7 +50,9 @@
       "value_uri": "http://id.nlm.nih.gov/mesh/D013788"
     },
     {
-      "term": "epilepsy"
+      "term": "Epilepsy",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
     }
   ],
   "related_identifiers": [
@@ -65,6 +69,11 @@
     {
       "identifier": "https://nemar.org/dataset/nm000596",
       "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "10.1523/JNEUROSCI.1604-25.2026",
+      "identifier_type": "DOI",
       "relation_type": "IsDescribedBy"
     }
   ],
@@ -88,5 +97,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "2b64a5296b1388830bf5aeef47e2f2e35d9b7eb5b61f79c0250ad756c06f2419"
+  "source_hash": "0973027762d8fc11f297f00f8fa3617165f9e999650c459c4aa06012a8965db6"
 }
