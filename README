@@ -1,11 +1,11 @@
-# Pulvinar stimulation single-trial CCEP epochs (OSF vj29w) - DERIVATIVE
+# PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs
 
 NEMAR BIDS release of OSF project vj29w 'PulvinarInfluence' (https://osf.io/vj29w/). The OSF project is released under CC-BY-NC-SA-4.0; the licence text is in `LICENSE`.
 
 
 ## Citation and contact
 
-Jordan Bilderbeek, Nicholas M. Gregg, Yanez-Ramos, Harvey Huang, Montoya, Brunner, Willie, Van Gompel, Gregory A. Worrell, Kai J. Miller, Dora Hermes. "Pulvinar stimulation single-trial CCEP epochs (OSF vj29w) - DERIVATIVE". https://osf.io/vj29w/. This deposit is a derivative BIDS conversion of that release.
+Jordan Bilderbeek, Nicholas M. Gregg, Yanez-Ramos, Harvey Huang, Montoya, Brunner, Willie, Van Gompel, Gregory A. Worrell, Kai J. Miller, Dora Hermes. "PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs". https://osf.io/vj29w/. This deposit is a derivative BIDS conversion of that release.
 
 ## Source and licence
 - Source dataset: OSF project vj29w "PulvinarInfluence" (https://osf.io/vj29w/), version 1 (`SourceDatasets`). Data of Bilderbeek J et al., "Pulvinar Subregions Influence Select Cortical Pathways in Humans", J Neurosci 2026, doi:10.1523/jneurosci.1604-25.2026.
@@ -77,10 +77,15 @@ just after each stimulation pulse. The first sample of each window lies 0.0031-0
 
 Mayo Clinic and Washington University in St. Louis Institutional Review Boards; informed consent from all patients (Bilderbeek et al. 2026, Journal of Neuroscience, doi:10.1523/JNEUROSCI.1604-25.2026, PMC13326864).
 
-## Licence and ethics status (2026-12-20)
+## Licence and ethics status
 
 - Licence recorded for this deposit: CC-BY-NC-SA-4.0, from OSF project vj29w (https://osf.io/vj29w/), with the official text in `LICENSE`.
 - Ethics approvals recorded in dataset_description.json: Mayo Clinic and Washington University in St. Louis Institutional Review Boards; informed consent from all patients (Bilderbeek et al. 2026, Journal of Neuroscience, doi:10.1523/JNEUROSCI.1604-25.2026, PMC13326864).
+
+## Privacy and Screening
+
+- All 52/52 BrainVision header and marker files (`26` `.vhdr` and `26` `.vmrk` across 9 participants / 26 runs) passed automated identifier screening with 0 findings, and all 26/26 float32 `.eeg` recordings were verified finite with 0 NaN/Inf values and 0 flat channels (`0.1441 h` total).
+- All 26/26 retained MATLAB 5.0 `*_COD.mat` source files in `sourcedata/osf-vj29w/derivatives/COD/` (`2,912,328,591 B` total; 5 cleared directly by the automated scanner and 21 exceeding its per-file inflation limit) were exhaustively inspected in Python across all 128-byte MAT headers (`Created on: Jan 01 2025`), variable names (`cod_elecs`), struct field names, and character/string/cell metadata arrays with 0 person names, machine paths, or dates finer than month/year.
 
 ## Directory layout
 

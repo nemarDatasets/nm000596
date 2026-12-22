@@ -1,5 +1,5 @@
 {
-  "Name": "Pulvinar stimulation single-trial CCEP epochs (OSF vj29w) - DERIVATIVE",
+  "Name": "PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs",
   "BIDSVersion": "1.10.0",
   "DatasetType": "derivative",
   "License": "CC-BY-NC-SA-4.0",
@@ -38,7 +38,7 @@
       "Description": "cod_elecs(i).V of all electrodes of one stimulation pair written as one epoched BrainVision float32 run; release COD MAT files kept in sourcedata/. Code in code/."
     }
   ],
-  "Version": "1.0.5",
+  "Version": "1.0.6",
   "EthicsApprovals": [
     "Mayo Clinic and Washington University in St. Louis Institutional Review Boards; informed consent from all patients (Bilderbeek et al. 2026, Journal of Neuroscience, doi:10.1523/JNEUROSCI.1604-25.2026, PMC13326864)."
   ]

@@ -1,6 +1,6 @@
 # NeuralReport Quality Control & Feasibility Report
 
-Automated signal quality and feasibility summary for `Pulvinar stimulation single-trial CCEP epochs (OSF vj29w) - DERIVATIVE`.
+Automated signal quality and feasibility summary for `PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs`.
 
 - **QC Status**: PASSED
 - **Modality**: IEEG
