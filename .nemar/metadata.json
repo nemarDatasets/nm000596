@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "pipeline_stage": "validated",
+  "pipeline_stage": "enriched",
   "title": "PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs",
-  "description": "Single-trial cortico-cortical evoked potential (CCEP) response windows recorded with intracranial EEG during electrical stimulation of pulvinar subregions in epilepsy patients. The derivative BIDS release contains epoched BrainVision recordings from 9 participants, 26 stimulation-pair runs and 524 trials, taken from the authors' canonical-response (COD) pipeline outputs. It accompanies a study of how pulvinar subregions influence select cortical pathways in humans.",
-  "methods_description": "Pulvinar electrical stimulation pulses were delivered in stimulation-pair runs while intracranial electrodes recorded the responses. The single-trial response windows start just after each pulse and last about 1 s. Sampling rates were 2000, 2048 or 4800 Hz. Trials were concatenated per participant and stimulation pair, and stored as epoched float32 BrainVision files with electrode tables and events.",
+  "description": "Single-trial cortico-cortical evoked potential (CCEP) response windows recorded with intracranial EEG during single-pulse electrical stimulation of pulvinar subregions in nine patients with epilepsy. The windows were taken from the authors' canonical-response (COD) pipeline outputs and converted to epoched BrainVision BIDS runs, one per subject and stimulation pair (26 runs, 524 trials). The data support analysis of how pulvinar stimulation engages select cortical pathways in humans.",
+  "methods_description": "Single-pulse electrical stimulation (SPES) was delivered to pulvinar electrode pairs, and responses were recorded from intracranial electrodes at 2000, 2048 or 4800 Hz. Response windows begin shortly after each pulse and last about 1 s. The windows are written as float32 BrainVision epoched runs with electrode tables and event files.",
   "license": "CC-BY-NC-SA-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -27,30 +27,54 @@
     },
     "Dora Hermes": {
       "orcid": "0000-0002-8683-8909"
-    }
+    },
+    "Jordan A. Bilderbeek": {
+      "orcid": "0009-0001-2768-9878",
+      "affiliations": [
+        {
+          "name": "Department of Physiology and Biomedical Engineering, Mayo Clinic, Rochester MN"
+        }
+      ]
+    },
+    "Maria Guadalupe Yanez-Ramos": {},
+    "Morgan Montoya": {},
+    "Peter Brunner": {},
+    "Jon T. Willie": {},
+    "Jamie J. Van Gompel": {}
   },
   "keywords": [
     {
-      "term": "intracranial EEG"
-    },
-    {
-      "term": "cortico-cortical evoked potentials"
+      "term": "iEEG"
     },
     {
       "term": "pulvinar"
     },
     {
-      "term": "electrical stimulation"
+      "term": "thalamus"
     },
     {
-      "term": "Thalamus",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D013788"
+      "term": "stereo-EEG"
+    },
+    {
+      "term": "cortico-cortical evoked potentials"
+    },
+    {
+      "term": "single-pulse electrical stimulation"
     },
     {
       "term": "Epilepsy",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+    },
+    {
+      "term": "Electric Stimulation",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004558"
+    },
+    {
+      "term": "Thalamus",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D013788"
     }
   ],
   "related_identifiers": [
@@ -68,6 +92,16 @@
       "identifier": "https://nemar.org/dataset/nm000596",
       "identifier_type": "URL",
       "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "10.1523/JNEUROSCI.1604-25.2026",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "10.1101/2025.03.11.642694",
+      "identifier_type": "DOI",
+      "relation_type": "References"
     }
   ],
   "resource_type_general": "Dataset",
@@ -76,7 +110,7 @@
     "ieeg"
   ],
   "sizes": [
-    "3.85 GB (79 files)"
+    "1.14 GB (53 files)"
   ],
   "formats": [
     ".eeg",
@@ -89,5 +123,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "8507198275de711b42de64af7b248d344f4721842ce83b0d3b6d2be9857e1fcc"
+  "source_hash": "395fee8c0334786b6e3a878f7f9ecdb43551075539fc359c996a881f4fc07f3b"
 }
