@@ -1,5 +1,7 @@
 # PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs
 
+The original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.
+
 NEMAR BIDS release of OSF project vj29w 'PulvinarInfluence' (https://osf.io/vj29w/). The OSF project is released under CC-BY-NC-SA-4.0; the licence text is in `LICENSE`.
 
 

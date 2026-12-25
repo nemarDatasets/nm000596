@@ -1,4 +1,5 @@
 1.0.6	2026-12-22
+  - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
   - Updated Name, README H1, code/convert_to_bids.py title strings, and NeuralReport title to "PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs" matching the upstream OSF project title prefix.
   - Added a Privacy and Screening section to README summarizing 52/52 BrainVision screening and exhaustive 26/26 COD MAT header/metadata privacy inspection, regenerated regular-Git derivatives/neuralreport/, and bumped Version to 1.0.6.
 
