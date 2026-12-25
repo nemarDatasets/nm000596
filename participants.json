@@ -1,4 +1,7 @@
 {
+  "participant_id": {
+    "Description": "participant label as released in OSF project vj29w, with the BIDS sub- prefix"
+  },
   "n_stim_pairs": {
     "Description": "number of stimulation pairs with a COD file in the release"
   },

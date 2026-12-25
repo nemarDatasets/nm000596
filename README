@@ -1,13 +1,13 @@
 # PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs
 
-The original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.
+The original source files (the release MAT files and tables) are not part of this NEMAR copy; NEMAR removed them on 2026-12-25. They are available from the OSF project, https://osf.io/vj29w/.
 
 NEMAR BIDS release of OSF project vj29w 'PulvinarInfluence' (https://osf.io/vj29w/). The OSF project is released under CC-BY-NC-SA-4.0; the licence text is in `LICENSE`.
 
 
 ## Citation and contact
 
-Jordan Bilderbeek, Nicholas M. Gregg, Yanez-Ramos, Harvey Huang, Montoya, Brunner, Willie, Van Gompel, Gregory A. Worrell, Kai J. Miller, Dora Hermes. "PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs". https://osf.io/vj29w/. This deposit is a derivative BIDS conversion of that release.
+Jordan A. Bilderbeek, Nicholas M. Gregg, Maria Guadalupe Yanez-Ramos, Harvey Huang, Morgan Montoya, Peter Brunner, Jon T. Willie, Jamie J. Van Gompel, Gregory A. Worrell, Kai J. Miller, Dora Hermes. "PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs". https://osf.io/vj29w/. This deposit is a derivative BIDS conversion of that release.
 
 ## Source and licence
 - Source dataset: OSF project vj29w "PulvinarInfluence" (https://osf.io/vj29w/), version 1 (`SourceDatasets`). Data of Bilderbeek J et al., "Pulvinar Subregions Influence Select Cortical Pathways in Humans", J Neurosci 2026, doi:10.1523/jneurosci.1604-25.2026.
@@ -15,11 +15,14 @@ Jordan Bilderbeek, Nicholas M. Gregg, Yanez-Ramos, Harvey Huang, Montoya, Brunne
 - The OSF project has no README and no continuous iEEG: per subject only electrodes.tsv / channels.tsv, plus derivatives.
 
 ## Why this is a DERIVATIVE dataset
-The only voltage time series in the release are the authors' single-trial response windows from the upstream COD files (stored in `sourcedata/osf-vj29w/derivatives/COD/`): per recorded electrode `cod_elecs(i).V` = samples x trials, starting
+The only voltage time series in the release are the authors' single-trial response windows from the upstream COD files (`derivatives/COD/` in the OSF project): per recorded electrode `cod_elecs(i).V` = samples x trials, starting
 just after each stimulation pulse. The first sample of each window lies 0.0031-0.0155 s after the pulse and the last sample
 0.9995-0.9998 s after it (per file, from `t_win`); the pulse itself is never inside the window. They are written here, one run per subject x stimulation pair (`acq-<release label>`), trials concatenated
 (`RecordingType` = epoched): runs are discontinuous at every trial boundary. The other COD fields (`cod`, `p_val`, `snr`,
-`ep`, `projtR`, `parms_time`) are decomposition outputs and stay only in the release MAT files in sourcedata/.
+`ep`, `projtR`, `parms_time`) are decomposition outputs and are available only in the release MAT files on OSF.
+
+Processing before release: the preprint (doi:10.1101/2025.03.11.642694) describes trial segmentation, DC-offset correction, adjusted common average
+re-referencing and baseline subtraction before the response analysis. The release does not state which of these steps are already applied to `cod_elecs(i).V`.
 
 ## Contents
 - 9 participants (labels as released, e.g. `sub-07a`), 9 sessions (`ses-ieeg01`, one per participant), task `ccep`, 26 runs (BrainVision `.vhdr` recordings, one per stimulation pair), 524 trials, 0.1441 h of epoched signal (trials x window length; all electrodes of a run share the same trials).
@@ -58,36 +61,37 @@ just after each stimulation pulse. The first sample of each window lies 0.0031-0
 - Channels: one per recorded electrode (`projection_electrode`), type and units (µV) from the release channels.tsv.
 - Values: float32 BrainVision; each value equals the float32 cast of the release float64 value (read back for every run). The
   release values are not float32-representable, so the runs differ by float32 rounding (max relative difference 5.96e-08;
-  code/precision_report.json); the EXACT float64 values are kept byte for byte in the release COD MAT files in
-  `sourcedata/osf-vj29w/derivatives/COD/` (only the MAT text-header creation day set to 01).
+  code/precision_report.json); the exact float64 values are in the release COD MAT files on OSF.
 - `events.tsv`: one `epoch` row per trial with the stimulation pair, the release label and the pulse time relative to the
   first sample of the epoch.
 - Electrodes: the release electrodes.tsv per subject, all columns verbatim (coordinates, hemisphere, seizure_zone, Destrieux
   labels), as `space-Other` (the release does not state the space or units); only `size` 'NaN' (191 cells) and
   `hemisphere` '-' (254 cells) are written as n/a. In sub-03 the COD electrode labels differ from the release
-  channels/electrodes labels (e.g. COD `A1` vs `AR1`); the COD labels are kept verbatim as channel names. The release MNI table
-  (`sourcedata/osf-vj29w/derivatives/MNIcoordinates/ALLSUB_ses-ieeg01_electrodes_HCP22.tsv`) and the release channels.tsv files are in sourcedata/.
+  channels/electrodes labels (e.g. COD `A1` vs `AR1`); the COD labels are kept verbatim as channel names. The release MNI coordinate
+  table and the release channels.tsv files are not included here; they are available on OSF.
 - `PowerLineFrequency` = 60 (Mayo Clinic, USA; Bilderbeek et al.).
 
 ## Conversion
 
 - Script: `code/convert_to_bids.py` (mode `osf`), with helpers in `code/bids_common.py`. Both are described in `code/README.md`; the input and scratch paths are placeholders listed in `code/PATHS.md`.
 - Each run is written as BrainVision float32 (`.eeg`, `.vhdr`, `.vmrk`) with a sidecar `_ieeg.json`; every run is read back and compared with the release values (`code/summary.json`: `rt_all` true for all 26 runs).
-- `sourcedata/osf-vj29w/` holds the release files unchanged apart from the MAT text-header creation day (set to 01).
+- The script also writes a `sourcedata/` copy of the release. That copy is not part of this repository.
 
 ## Ethics
 
-Mayo Clinic and Washington University in St. Louis Institutional Review Boards; informed consent from all patients (Bilderbeek et al. 2026, Journal of Neuroscience, doi:10.1523/JNEUROSCI.1604-25.2026, PMC13326864).
+"SPES was delivered under a Mayo Clinic and Washington University in St. Louis Institutional Review Board approved study, and all patients provided informed consent."
+
+Quoted from the study preprint (Bilderbeek et al. 2025, bioRxiv, doi:10.1101/2025.03.11.642694), later published as doi:10.1523/JNEUROSCI.1604-25.2026.
 
 ## Licence and ethics status
 
 - Licence recorded for this deposit: CC-BY-NC-SA-4.0, from OSF project vj29w (https://osf.io/vj29w/), with the official text in `LICENSE`.
-- Ethics approvals recorded in dataset_description.json: Mayo Clinic and Washington University in St. Louis Institutional Review Boards; informed consent from all patients (Bilderbeek et al. 2026, Journal of Neuroscience, doi:10.1523/JNEUROSCI.1604-25.2026, PMC13326864).
+- `EthicsApprovals` in dataset_description.json holds the sentence quoted under Ethics.
 
 ## Privacy and Screening
 
 - All 52/52 BrainVision header and marker files (`26` `.vhdr` and `26` `.vmrk` across 9 participants / 26 runs) passed automated identifier screening with 0 findings, and all 26/26 float32 `.eeg` recordings were verified finite with 0 NaN/Inf values and 0 flat channels (`0.1441 h` total).
-- All 26/26 retained MATLAB 5.0 `*_COD.mat` source files in `sourcedata/osf-vj29w/derivatives/COD/` (`2,912,328,591 B` total; 5 cleared directly by the automated scanner and 21 exceeding its per-file inflation limit) were exhaustively inspected in Python across all 128-byte MAT headers (`Created on: Jan 01 2025`), variable names (`cod_elecs`), struct field names, and character/string/cell metadata arrays with 0 person names, machine paths, or dates finer than month/year.
+- This version contains no MATLAB files. The release COD MAT files are present only in earlier commits of this repository.
 
 ## Directory layout
 
@@ -99,8 +103,7 @@ LICENSE                           CC-BY-NC-SA-4.0 licence text
 participants.tsv, participants.json
 task-ccep_events.json             events column descriptions
 code/                             conversion script, helper module, reports and PATHS.md
-derivatives/neuralreport/         release derivative files (neuralreport)
-sourcedata/osf-vj29w/             release files: COD MAT files, electrodes, channels, MNI table
+derivatives/neuralreport/         automated signal quality report
 sub-<label>/ses-ieeg01/ieeg/      per participant: BrainVision runs, events, channels, electrodes
 ```
 

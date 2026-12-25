@@ -1,5 +1,5 @@
 {
-  "SpatialReference": "not stated in the release (OSF vj29w electrodes.tsv; the release also gives MNI coordinates in derivatives/MNIcoordinates, kept in sourcedata/)",
+  "SpatialReference": "not stated in the release (OSF vj29w electrodes.tsv; the release also gives MNI coordinates in derivatives/MNIcoordinates)",
   "hemisphere": {
     "Description": "release hemisphere (L/R); release '-' written as n/a"
   },

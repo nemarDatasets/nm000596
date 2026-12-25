@@ -8,6 +8,10 @@
 - `precision_report.json`: per-run float32 rounding check against the release float64 values.
 - `summary.json`: run-level summary of the conversion.
 
+## Source files
+
+The script also writes a `sourcedata/` copy of the release, and `summary.json` reports the check of that copy (`sourcedata_identical_after_header`). The copy is not part of this repository; the release files are at https://osf.io/vj29w/.
+
 ## Requirements
 
 Third-party Python packages imported (not shipped): `h5py`, `mne`, `numpy`, `scipy`. Every other import resolves to the Python standard library or to a file in this `code/` folder.

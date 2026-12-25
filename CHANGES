@@ -1,3 +1,11 @@
+1.0.7	2026-12-25
+  - README, dataset_description.json, code/README.md and electrodes.json: text about the removed sourcedata/ files now points to the OSF project vj29w.
+  - EthicsApprovals and README: paraphrase replaced by the exact approval sentence of the study preprint (doi:10.1101/2025.03.11.642694).
+  - Authors: full names as printed in the journal article (doi:10.1523/JNEUROSCI.1604-25.2026).
+  - README: processing steps described in the preprint added.
+  - participants.json: participant_id described.
+  - No recording, channel or event file changed.
+
 1.0.6	2026-12-22
   - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
   - Updated Name, README H1, code/convert_to_bids.py title strings, and NeuralReport title to "PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs" matching the upstream OSF project title prefix.
