@@ -1,13 +1,15 @@
 {
   "version": "2.0",
   "pipeline_stage": "enriched",
-  "title": "PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs",
-  "description": "Single-trial cortico-cortical evoked potential (CCEP) response windows recorded with intracranial EEG during single-pulse electrical stimulation of pulvinar subregions in nine patients with epilepsy. The data are a derivative BIDS conversion of the OSF project 'PulvinarInfluence', with one epoched run per subject and stimulation pair (26 runs, 524 trials). They support analysis of how pulvinar stimulation engages select cortical pathways in humans.",
-  "methods_description": "Single-pulse electrical stimulation was delivered to pulvinar electrode pairs in patients with epilepsy under IRB-approved protocols at Mayo Clinic and Washington University in St. Louis. Single-trial response windows (about 1 s after each pulse) per recorded electrode were taken from the authors' canonical-response (COD) pipeline output and written as epoched BrainVision float32 runs, with sampling rates of 2000, 2048 or 4800 Hz.",
+  "title": "PulvinarInfluence (Hermes & Bilderbeek, 2026)",
+  "description": "Single-trial cortico-cortical evoked potential (CCEP) epochs recorded with intracranial EEG during single-pulse electrical stimulation of the human pulvinar in epilepsy patients. This derivative dataset contains the authors' canonical-response windows for nine patients, written as epoched BrainVision runs, one per stimulation pair. It supports investigation of how pulvinar subregions influence select cortical pathways.",
+  "methods_description": "Single-pulse electrical stimulation (SPES) of pulvinar electrodes was delivered under IRB-approved studies at Mayo Clinic and Washington University in St. Louis, with intracranial EEG recorded from implanted electrodes. Single-trial response windows (about 1 s after each pulse) from the authors' canonical-response pipeline were converted to float32 BrainVision epoched runs, with sampling rates of 2000, 2048 or 4800 Hz.",
   "license": "CC-BY-NC-SA-4.0",
   "dataset_type": "derivative",
   "authors": {
-    "Jordan Bilderbeek": {},
+    "Jordan Bilderbeek": {
+      "orcid": "0009-0001-2768-9878"
+    },
     "Nicholas M. Gregg": {
       "orcid": "0000-0002-6151-043X"
     },
@@ -54,10 +56,10 @@
       "term": "cortico-cortical evoked potentials"
     },
     {
-      "term": "pulvinar"
+      "term": "single-pulse electrical stimulation"
     },
     {
-      "term": "electrical stimulation"
+      "term": "pulvinar"
     },
     {
       "term": "Epilepsy",
@@ -68,6 +70,16 @@
       "term": "Thalamus",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D013788"
+    },
+    {
+      "term": "Evoked Potentials",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D005071"
+    },
+    {
+      "term": "Electrocorticography",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
     }
   ],
   "related_identifiers": [
@@ -89,7 +101,17 @@
     {
       "identifier": "10.1101/2025.03.11.642694",
       "identifier_type": "DOI",
-      "relation_type": "References"
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "10.17605/osf.io/vj29w",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.1523/JNEUROSCI.1604-25.2026",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
     }
   ],
   "resource_type_general": "Dataset",
@@ -111,5 +133,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "0ee88a78961c16715f96386cebaf7371ca83d5bb198032a47c44bf4bf0a788cd"
+  "source_hash": "47a2ae4265a0ab1f8295893c7b66ea0218a9321d667ba4577f34c1492b30a8cf"
 }
