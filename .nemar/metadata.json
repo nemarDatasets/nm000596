@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "enriched",
   "title": "PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs",
-  "description": "Single-trial cortico-cortical evoked potential (CCEP) response windows recorded with intracranial EEG during single-pulse electrical stimulation of pulvinar subregions in nine patients with epilepsy. The windows were taken from the authors' canonical-response (COD) pipeline outputs and converted to epoched BrainVision BIDS runs, one per subject and stimulation pair (26 runs, 524 trials). The data support analysis of how pulvinar stimulation engages select cortical pathways in humans.",
-  "methods_description": "Single-pulse electrical stimulation (SPES) was delivered to pulvinar electrode pairs, and responses were recorded from intracranial electrodes at 2000, 2048 or 4800 Hz. Response windows begin shortly after each pulse and last about 1 s. The windows are written as float32 BrainVision epoched runs with electrode tables and event files.",
+  "description": "Single-trial cortico-cortical evoked potential (CCEP) response windows recorded with intracranial EEG during single-pulse electrical stimulation of pulvinar subregions in nine patients with epilepsy. The data are a derivative BIDS conversion of the OSF project 'PulvinarInfluence', with one epoched run per subject and stimulation pair (26 runs, 524 trials). They support analysis of how pulvinar stimulation engages select cortical pathways in humans.",
+  "methods_description": "Single-pulse electrical stimulation was delivered to pulvinar electrode pairs in patients with epilepsy under IRB-approved protocols at Mayo Clinic and Washington University in St. Louis. Single-trial response windows (about 1 s after each pulse) per recorded electrode were taken from the authors' canonical-response (COD) pipeline output and written as epoched BrainVision float32 runs, with sampling rates of 2000, 2048 or 4800 Hz.",
   "license": "CC-BY-NC-SA-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -36,40 +36,33 @@
         }
       ]
     },
-    "Maria Guadalupe Yanez-Ramos": {},
-    "Morgan Montoya": {},
+    "Maria Guadalupe Yanez-Ramos": {
+      "orcid": "0000-0002-3198-7018"
+    },
+    "Morgan Montoya": {
+      "orcid": "0000-0003-0312-7624"
+    },
     "Peter Brunner": {},
     "Jon T. Willie": {},
     "Jamie J. Van Gompel": {}
   },
   "keywords": [
     {
-      "term": "iEEG"
-    },
-    {
-      "term": "pulvinar"
-    },
-    {
-      "term": "thalamus"
-    },
-    {
-      "term": "stereo-EEG"
+      "term": "intracranial EEG"
     },
     {
       "term": "cortico-cortical evoked potentials"
     },
     {
-      "term": "single-pulse electrical stimulation"
+      "term": "pulvinar"
+    },
+    {
+      "term": "electrical stimulation"
     },
     {
       "term": "Epilepsy",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
-    },
-    {
-      "term": "Electric Stimulation",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004558"
     },
     {
       "term": "Thalamus",
@@ -91,11 +84,6 @@
     {
       "identifier": "https://nemar.org/dataset/nm000596",
       "identifier_type": "URL",
-      "relation_type": "IsDescribedBy"
-    },
-    {
-      "identifier": "10.1523/JNEUROSCI.1604-25.2026",
-      "identifier_type": "DOI",
       "relation_type": "IsDescribedBy"
     },
     {
@@ -123,5 +111,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "395fee8c0334786b6e3a878f7f9ecdb43551075539fc359c996a881f4fc07f3b"
+  "source_hash": "0ee88a78961c16715f96386cebaf7371ca83d5bb198032a47c44bf4bf0a788cd"
 }
