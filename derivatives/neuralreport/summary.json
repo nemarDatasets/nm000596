@@ -2,7 +2,7 @@
   "qc_passed": true,
   "generated_at": "2026-12-22T04:57:47+00:00",
   "dataset_id": "nm000596",
-  "dataset_title": "PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs",
+  "dataset_title": "PulvinarInfluence (Hermes & Bilderbeek, 2026)",
   "modality": "ieeg",
   "wrapper_class": "NemarBidsIeeg",
   "tier": "light",

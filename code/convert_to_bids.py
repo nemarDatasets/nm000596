@@ -612,7 +612,7 @@ def osf():
         "stim_onset_relative_to_epoch_start": {"Description": "time of the stimulation pulse relative to the first sample of the epoch (= -t_win(1)); the pulse itself is not inside the window", "Units": "s"},
         "sample": {"Description": "0-based sample in the concatenated run"}})
     dd = json.load(open("<PATH_TO_WORK>/osf-vj29w/bids/dataset_description.json"))
-    dd.update({"Name": "PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs",
+    dd.update({"Name": "PulvinarInfluence (Hermes & Bilderbeek, 2026)",
                "DatasetType": "derivative", "License": "CC-BY-NC-SA-4.0",
                "HowToAcknowledge": "Cite Bilderbeek J et al., 'Pulvinar Subregions Influence Select Cortical Pathways in Humans', J Neurosci 2026, doi:10.1523/jneurosci.1604-25.2026, and OSF https://osf.io/vj29w/.",
                "Version": "1.0.4", "SourceDatasets": [{"URL": "https://osf.io/vj29w/", "Version": "1"}],
@@ -622,7 +622,7 @@ def osf():
     hrs = secs / 3600
     fss = sorted({r["fs"] for r in recs})
     priv = ("Derivative BIDS conversion of OSF project vj29w 'PulvinarInfluence' (https://osf.io/vj29w/); the project is released under CC-BY-NC-SA-4.0 (see LICENSE). Distinct from the companion J Neurosci publication doi:10.1523/jneurosci.1604-25.2026.")
-    open(os.path.join(OUT, "README"), "w").write(f"""# PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs
+    open(os.path.join(OUT, "README"), "w").write(f"""# PulvinarInfluence (Hermes & Bilderbeek, 2026)
 
 {priv}
 

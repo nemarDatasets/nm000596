@@ -1,3 +1,10 @@
+1.0.8	2026-12-26
+  - Name and README title: the OSF title "PulvinarInfluence" followed by the record's creators and year, replacing the earlier descriptive extension; same string in code/convert_to_bids.py and derivatives/neuralreport/.
+  - Authors: the two creators of the OSF record (doi:10.17605/osf.io/vj29w); the eleven article authors are listed in the README article citation.
+  - SourceDatasets: DOI 10.17605/osf.io/vj29w added.
+  - README: states that the release holds nine of the twelve patients of the study; Citation and Source sections rewritten.
+  - No recording, channel or event file changed.
+
 1.0.7	2026-12-25
   - README, dataset_description.json, code/README.md and electrodes.json: text about the removed sourcedata/ files now points to the OSF project vj29w.
   - EthicsApprovals and README: paraphrase replaced by the exact approval sentence of the study preprint (doi:10.1101/2025.03.11.642694).

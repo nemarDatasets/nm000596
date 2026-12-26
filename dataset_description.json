@@ -1,20 +1,11 @@
 {
-  "Name": "PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs",
+  "Name": "PulvinarInfluence (Hermes & Bilderbeek, 2026)",
   "BIDSVersion": "1.10.0",
   "DatasetType": "derivative",
   "License": "CC-BY-NC-SA-4.0",
   "Authors": [
-    "Jordan A. Bilderbeek",
-    "Nicholas M. Gregg",
-    "Maria Guadalupe Yanez-Ramos",
-    "Harvey Huang",
-    "Morgan Montoya",
-    "Peter Brunner",
-    "Jon T. Willie",
-    "Jamie J. Van Gompel",
-    "Gregory A. Worrell",
-    "Kai J. Miller",
-    "Dora Hermes"
+    "Dora Hermes",
+    "Jordan Bilderbeek"
   ],
   "ReferencesAndLinks": [
     "https://doi.org/10.1523/JNEUROSCI.1604-25.2026",
@@ -24,10 +15,11 @@
   "SourceDatasets": [
     {
       "URL": "https://osf.io/vj29w",
+      "DOI": "10.17605/osf.io/vj29w",
       "Version": "1"
     }
   ],
-  "HowToAcknowledge": "Cite Bilderbeek J et al., 'Pulvinar Subregions Influence Select Cortical Pathways in Humans', J Neurosci 2026, doi:10.1523/jneurosci.1604-25.2026, and OSF https://osf.io/vj29w/.",
+  "HowToAcknowledge": "Cite the OSF project: Hermes D, Bilderbeek J. PulvinarInfluence. OSF, 2026, doi:10.17605/osf.io/vj29w; and the article: Bilderbeek JA et al., 'Pulvinar Subregions Influence Select Cortical Pathways in Humans', J Neurosci 2026, doi:10.1523/jneurosci.1604-25.2026.",
   "GeneratedBy": [
     {
       "Name": "Authors' CCEP / canonical-response (COD) pipeline",
@@ -38,7 +30,7 @@
       "Description": "cod_elecs(i).V of all electrodes of one stimulation pair written as one epoched BrainVision float32 run. Code in code/."
     }
   ],
-  "Version": "1.0.7",
+  "Version": "1.0.8",
   "EthicsApprovals": [
     "SPES was delivered under a Mayo Clinic and Washington University in St. Louis Institutional Review Board approved study, and all patients provided informed consent."
   ]

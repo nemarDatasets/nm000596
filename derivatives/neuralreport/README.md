@@ -1,6 +1,6 @@
 # NeuralReport Quality Control & Feasibility Report
 
-Automated signal quality and feasibility summary for `PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs`.
+Automated signal quality and feasibility summary for `PulvinarInfluence (Hermes & Bilderbeek, 2026)`.
 
 - **QC Status**: PASSED
 - **Modality**: IEEG

@@ -1,16 +1,22 @@
-# PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs
+# PulvinarInfluence (Hermes & Bilderbeek, 2026)
+
+Single-trial cortico-cortical evoked potential (CCEP) epochs recorded with intracranial EEG during single-pulse electrical stimulation of the pulvinar. This is a derivative dataset: the signals are the response windows released by the authors, not continuous recordings.
+
+The study describes twelve patients (preprint, doi:10.1101/2025.03.11.642694). The OSF release holds files for nine of them, and all nine are included here.
 
 The original source files (the release MAT files and tables) are not part of this NEMAR copy; NEMAR removed them on 2026-12-25. They are available from the OSF project, https://osf.io/vj29w/.
 
 NEMAR BIDS release of OSF project vj29w 'PulvinarInfluence' (https://osf.io/vj29w/). The OSF project is released under CC-BY-NC-SA-4.0; the licence text is in `LICENSE`.
 
 
-## Citation and contact
+## Citation
 
-Jordan A. Bilderbeek, Nicholas M. Gregg, Maria Guadalupe Yanez-Ramos, Harvey Huang, Morgan Montoya, Peter Brunner, Jon T. Willie, Jamie J. Van Gompel, Gregory A. Worrell, Kai J. Miller, Dora Hermes. "PulvinarInfluence: Pulvinar stimulation single-trial CCEP epochs". https://osf.io/vj29w/. This deposit is a derivative BIDS conversion of that release.
+- Dataset: Dora Hermes, Jordan Bilderbeek. "PulvinarInfluence". OSF, 2026. https://doi.org/10.17605/osf.io/vj29w. `Authors` in dataset_description.json lists these two creators of the OSF record. The OSF title is "PulvinarInfluence"; the creators and year are added to `Name` because the title alone is very short.
+- Article: Jordan A. Bilderbeek, Nicholas M. Gregg, Maria Guadalupe Yanez-Ramos, Harvey Huang, Morgan Montoya, Peter Brunner, Jon T. Willie, Jamie J. Van Gompel, Gregory A. Worrell, Kai J. Miller, Dora Hermes. "Pulvinar Subregions Influence Select Cortical Pathways in Humans". J Neurosci 2026, doi:10.1523/jneurosci.1604-25.2026.
 
-## Source and licence
-- Source dataset: OSF project vj29w "PulvinarInfluence" (https://osf.io/vj29w/), version 1 (`SourceDatasets`). Data of Bilderbeek J et al., "Pulvinar Subregions Influence Select Cortical Pathways in Humans", J Neurosci 2026, doi:10.1523/jneurosci.1604-25.2026.
+## Source
+
+- Source dataset: OSF project vj29w "PulvinarInfluence", https://osf.io/vj29w, DOI 10.17605/osf.io/vj29w. OSF gives this project no version number; `Version` "1" in `SourceDatasets` stands for the project as last modified on 2026-06-22.
 - Licence: OSF project vj29w explicitly carries "CC BY-NC-SA 4.0" (CC-BY-NC-SA-4.0); the official legal text is in `LICENSE`. This licence belongs to the OSF dataset that this deposit converts. It is distinct from the companion J Neurosci publication (doi:10.1523/jneurosci.1604-25.2026), which is cited for the study but is not the licence source.
 - The OSF project has no README and no continuous iEEG: per subject only electrodes.tsv / channels.tsv, plus derivatives.
 
